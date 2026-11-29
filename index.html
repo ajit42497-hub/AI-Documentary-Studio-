@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d18"><meta name="description" content="AI Documentary Studio - research, script and 3D scene planning">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<title>AI Documentary Studio</title>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="logo">✦</div><div><b>AI DOCUMENTARY STUDIO</b><small>Research • Story • Visuals</small></div></div><span class="pill">FREE MVP</span></header>
+<main>
+<section class="hero"><div class="eyebrow">YOUR PERSONAL DOCUMENTARY WORKSPACE</div><h1>कहानी चुनो।<br><span>डॉक्यूमेंट्री तैयार करो।</span></h1><p>टॉपिक रिसर्च, स्क्रिप्ट, सीन-प्लान और 3D विजुअल प्रॉम्प्ट — एक ही जगह।</p><div class="stats"><div><b>20–30</b><small>मिनट लक्ष्य</small></div><div><b>5</b><small>प्रोडक्शन स्टेप</small></div><div><b>₹0</b><small>शुरुआती लागत</small></div></div></section>
+<nav class="tabs"><button class="tab active" data-tab="discover">ट्रेंडिंग</button><button class="tab" data-tab="create">डॉक्यूमेंट्री बनाओ</button><button class="tab" data-tab="library">मेरी लाइब्रेरी</button></nav>
+<section id="discover" class="panel active">
+<div class="section-head"><div><small class="eyebrow">DISCOVER</small><h2>आज के टॉपिक खोजें</h2></div><button id="refresh" class="outline">↻ अपडेट</button></div>
+<p class="muted">यह फ्री MVP लाइव ट्रेंड डेटा का दावा नहीं करता। नीचे दिए बटन से Google Trends और YouTube पर ताज़ा ट्रेंड चेक करें।</p>
+<div class="trend-grid">
+<a class="trend" target="_blank" rel="noopener" href="https://trends.google.com/trends/trendingsearches/daily?geo=IN"><span>🇮🇳</span><b>India Trends</b><small>Google पर आज के ट्रेंड</small><em>खोलें ↗</em></a>
+<a class="trend" target="_blank" rel="noopener" href="https://www.youtube.com/feed/trending"><span>▶</span><b>YouTube Trending</b><small>लोकप्रिय वीडियो देखें</small><em>खोलें ↗</em></a>
+<a class="trend" target="_blank" rel="noopener" href="https://trends.google.com/trends/explore?geo=IN"><span>⌕</span><b>Topic Explorer</b><small>कीवर्ड की रुचि जाँचें</small><em>खोलें ↗</em></a>
+</div>
+<h3>डॉक्यूमेंट्री आइडिया</h3><div class="chips"><button class="idea">सिंधु घाटी सभ्यता के रहस्य</button><button class="idea">समुद्र के नीचे खोए शहर</button><button class="idea">अंतरिक्ष में अगला बड़ा मिशन</button><button class="idea">भारत के अनसुने ऐतिहासिक किले</button><button class="idea">दुनिया की रहस्यमयी जगहें</button></div>
+</section>
+<section id="create" class="panel">
+<div class="section-head"><div><small class="eyebrow">PRODUCTION WORKFLOW</small><h2>नई डॉक्यूमेंट्री</h2></div><span class="pill">20–30 MIN</span></div>
+<label>डॉक्यूमेंट्री का टॉपिक</label><textarea id="topic" rows="2" placeholder="जैसे: सिंधु घाटी सभ्यता अचानक क्यों कमजोर हुई?"></textarea>
+<label>YouTube वीडियो लिंक (वैकल्पिक)</label><input id="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
+<p class="hint">लिंक से वीडियो की निजी/पूर्ण सामग्री अपने-आप डाउनलोड नहीं होगी। लिंक को संदर्भ मानकर स्वतंत्र रिसर्च करें।</p>
+<label>वीडियो का अंदाज़</label><select id="style"><option>Cinematic Mystery</option><option>Historical Investigation</option><option>Science Explainer</option><option>True Events Documentary</option></select>
+<button id="generate" class="primary">✦ डॉक्यूमेंट्री प्लान तैयार करें</button>
+<div id="output" class="output hidden">
+<div class="result-head"><h3>आपका प्रोडक्शन प्लान</h3><button id="save" class="outline">लाइब्रेरी में सेव</button></div>
+<div id="result"></div><button id="copy" class="primary">पूरा प्लान कॉपी करें</button>
+</div>
+</section>
+<section id="library" class="panel"><div class="section-head"><div><small class="eyebrow">SAVED WORK</small><h2>मेरी लाइब्रेरी</h2></div></div><div id="saved" class="muted">अभी कोई डॉक्यूमेंट्री सेव नहीं है।</div></section>
+<section class="notice"><b>महत्वपूर्ण — फ्री वर्जन की सीमा</b><p>यह पहला वर्जन रिसर्च लिंक, स्क्रिप्ट स्ट्रक्चर, नैरेशन ड्राफ्ट और 3D सीन प्रॉम्प्ट तैयार करता है। असली 20–30 मिनट की AI 3D वीडियो रेंडरिंग, AI आवाज़ और ऑटो-पब्लिशिंग के लिए अलग AI/API या वीडियो रेंडरिंग सेवा चाहिए। किसी दूसरे वीडियो की कॉपी नहीं बनेगी; नया और मौलिक कंटेंट बनाना होगा।</p></section>
+</main><footer>AI DOCUMENTARY STUDIO <span>• Built for creators</span></footer>
+<script src="app.js"></script>
+</body></html>
