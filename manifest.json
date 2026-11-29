@@ -4,7 +4,5 @@
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#090d18",
-  "theme_color": "#090d18",
-  "description": "Documentary research and production planner",
-  "icons": []
+  "theme_color": "#090d18"
 }
