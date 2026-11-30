@@ -2,11 +2,11 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><title>AI Documentary Studio V5.2</title>
+<meta name="theme-color" content="#101827"><title>AI Documentary Studio V6 FREE</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top"><div class="brand"><span class="mark">▶</span><div><b>AI DOCUMENTARY STUDIO</b><small>V5.2 · Mobile documentary maker</small></div></div><span class="version">V5.2</span></header>
+<header class="top"><div class="brand"><span class="mark">▶</span><div><b>AI DOCUMENTARY STUDIO</b><small>V6 · Free documentary maker</small></div></div><span class="version">V6 FREE</span></header>
 <main>
 <section class="panel"><div class="head"><span>01</span><div><h1>प्रोजेक्ट और स्क्रिप्ट</h1><p>अपनी स्क्रिप्ट डालें या Demo से शुरुआत करें।</p></div></div>
 <label for="projectTitle">वीडियो का नाम</label><input id="projectTitle" value="भारत का प्राचीन इतिहास" maxlength="120">
@@ -16,16 +16,14 @@
 <div class="toolbar"><div class="mode"><button id="autoMode" class="active">Automatic</button><button id="manualMode">Manual</button></div><div class="actions compact"><button id="findAll" class="primary">सभी Scenes की तस्वीरें खोजें</button><button id="addScene" class="secondary">+ Scene</button><button id="resetScenes" class="danger">Reset</button></div></div>
 <div id="imageStatus" class="status" role="status">Demo Scenes तैयार हैं।</div><div id="sceneList" class="scene-list"></div>
 <div class="timeline-wrap"><div class="timeline-label"><b>Timeline</b><span id="totalTime">0 Scenes</span></div><div id="timeline" class="timeline"></div></div></section>
-<section class="panel"><div class="head"><span>03</span><div><h2>Voiceover और Music</h2><p>अपनी रिकॉर्ड की हुई आवाज़ और संगीत जोड़ें।</p></div></div>
-<label for="voiceFile">Voiceover (MP3/WAV या रिकॉर्ड की हुई आवाज़)</label><input id="voiceFile" type="file" accept="audio/*">
-<div class="actions"><button id="recordVoice" class="primary">🎙️ माइक्रोफोन से रिकॉर्ड शुरू करें</button><button id="stopVoice" class="secondary" disabled>रिकॉर्डिंग रोकें</button></div>
-<div id="recordStatus" class="status" role="status">माइक्रोफोन रिकॉर्डिंग के लिए अनुमति देनी होगी।</div>
-<label for="musicFile">Background Music (MP3/WAV)</label><input id="musicFile" type="file" accept="audio/*">
-<label class="check"><input id="musicOn" type="checkbox" checked> वीडियो में Background Music शामिल करें</label>
-<button id="speakPreview" class="secondary">चुने हुए Scene का Hindi Speech Preview</button><p class="hint">Speech Preview export वीडियो में रिकॉर्ड नहीं होता। Export में narration के लिए Voiceover फाइल अपलोड करें।</p></section>
+<section class="panel"><div class="head"><span>03</span><div><h2>Voice Preview और Background Music</h2><p>मुफ्त ऑटो म्यूजिक और Hindi voice preview।</p></div></div>
+<div class="music-card"><b>🎼 Automatic Background Music</b><p>वीडियो बनाते समय ऐप खुद original instrumental music बनाएगा। कोई बाहरी गाना या paid API नहीं।</p><label class="check"><input id="musicOn" type="checkbox" checked> वीडियो में मुफ्त Auto Music जोड़ें</label></div>
+<label for="musicFile">अपना Music (वैकल्पिक MP3/WAV)</label><input id="musicFile" type="file" accept="audio/*">
+<button id="speakPreview" class="secondary">🔊 चुने हुए Scene का Hindi Speech Preview</button>
+<p class="hint">ज़रूरी सीमा: मोबाइल ब्राउज़र का Speech Preview आवाज़ को वीडियो फाइल में देने का ऑडियो डेटा उपलब्ध नहीं कराता। इसलिए V6 झूठा narration track नहीं जोड़ेगा। Auto Music वीडियो में शामिल होगा। Narration के लिए अलग TTS audio file की जरूरत होगी।</p></section>
 <section class="panel"><div class="head"><span>04</span><div><h2>वीडियो Render और Export</h2><p>पहले छोटा Test Render चलाएँ।</p></div></div>
 <div class="settings"><div><label for="resolution">Resolution</label><select id="resolution"><option value="480">480p · तेज़</option><option value="720" selected>720p · बेहतर</option></select></div><div><label for="fps">Frame rate</label><select id="fps"><option value="24">24 FPS</option><option value="30">30 FPS</option></select></div></div>
 <label class="check"><input id="testMode" type="checkbox" checked> Test Mode (हर Scene 5 सेकंड)</label><p id="formatInfo" class="hint"></p>
 <button id="renderBtn" class="primary wide">वीडियो बनाना शुरू करें</button><div class="progress"><div id="progressBar"></div></div><div id="status" class="status" role="status">तैयार।</div><a id="downloadLink" class="download hidden">वीडियो डाउनलोड करें</a></section>
-<footer>V5.2 · Browser-based editor. आपकी मीडिया फाइलें अपने-आप सर्वर पर अपलोड नहीं होतीं।</footer>
+<footer>V6 FREE · Browser-based editor. आपकी मीडिया फाइलें अपने-आप सर्वर पर अपलोड नहीं होतीं।</footer>
 </main><script src="app.js"></script></body></html>
