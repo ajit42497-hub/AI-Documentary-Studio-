@@ -1,36 +1,32 @@
-AI DOCUMENTARY STUDIO V5.1
+AI DOCUMENTARY STUDIO V5.2
 ==========================
 
 INSTALL
 1. GitHub repository खोलें.
-2. Root folder में index.html, style.css और app.js को replace करें.
+2. Root folder में index.html, style.css और app.js replace करें.
 3. README.txt भी replace कर सकते हैं.
 4. Commit changes करें और GitHub Pages deploy होने दें.
 5. Chrome में वेबसाइट खोलें; जरूरत हो तो hard refresh करें.
 
-V5.1 IMPROVEMENTS
-- Wikimedia Commons image search with editable English keywords.
-- Candidate images are loaded and checked before being offered.
-- Clear error messages for search, image and render failures.
-- Selected images are checked again before rendering.
-- Scene title, narration, keywords and duration can be edited.
-- Add, delete, reorder scenes and choose image alternatives.
-- Hindi browser speech preview.
-- Optional uploaded voiceover and background music.
-- 480p/720p, 24/30 FPS, 5-second-per-scene test render.
-- Render progress and downloadable file size display.
+V5.2 CHANGES
+- V5.1 scene editor, Wikimedia image search and slideshow renderer retained.
+- Microphone recording option added for narration.
+- Recorded narration is attached as the Voiceover file and included in export through the Web Audio audio track.
+- Stop recording before rendering. Allow microphone permission.
+- Render warns when no Voiceover or Music file is selected because Speech Preview is not exported.
+- Audio recording uses browser MediaRecorder; output format depends on Android Chrome support.
+- Scene image load is checked again before rendering.
 
-LIMITATIONS
-- This is a browser-based slideshow editor, not generative AI video.
-- It does not perform AI research or automatically write factual scripts.
-- Browser speech preview is not embedded in the exported video.
-- Upload an MP3/WAV voiceover for narration in the exported video.
-- Wikimedia availability and CORS depend on the source and browser.
-- Check image licences and attribution before publishing.
-- Long renders may fail or be interrupted on Android; test short videos first.
-- GitHub Pages is static hosting. Real AI APIs require a secure backend.
-- Never put secret API keys in public JavaScript.
+IMPORTANT LIMITATIONS
+- Browser SpeechSynthesis preview cannot be directly captured as an audio file by the Web Speech API.
+- The microphone recorder records the user's actual microphone voice; it does not convert browser TTS into an audio file.
+- For automatic Hindi TTS export, a real TTS service/API and secure backend or a separately generated audio file is required.
+- GitHub Pages is static hosting, not a backend.
+- The app is a slideshow editor, not generative AI video.
+- Long renders may fail on Android; test a short render first.
+- Wikimedia image availability and CORS vary. Check licences and attribution before publishing.
 
-VALIDATION
-This package can be checked for ZIP integrity and JavaScript syntax.
-Actual rendering must still be tested in Android Chrome on the user's device.
+TEST
+- Test microphone recording, play/confirm the Voiceover file is selected, then make a short test render.
+- Verify the downloaded video has an audio stream using a media player or file inspector.
+- Actual Android device testing is still required; ZIP and syntax checks do not prove device runtime behavior.
