@@ -1,37 +1,216 @@
-const $=id=>document.getElementById(id);let scenes=[],mode="auto",images={},busy=false;
-const demo=[["ओपनिंग हुक","आज हम एक ऐसी कहानी जानेंगे जिसने इतिहास की दिशा बदल दी।",15,"Cinematic aerial establishing shot, dramatic sunrise, slow camera push in, 16:9"],["ऐतिहासिक पृष्ठभूमि","इस कहानी की शुरुआत एक ऐसे समय में हुई जब दुनिया तेजी से बदल रही थी।",20,"Historical environment, old maps, atmospheric documentary lighting, 16:9"],["मुख्य सबूत","दस्तावेजों और उपलब्ध तथ्यों से हमें कई महत्वपूर्ण संकेत मिलते हैं।",25,"Close up archival documents, evidence board, cinematic macro shot, 16:9"],["गहरी पड़ताल","अब इस कहानी के उन पहलुओं को देखते हैं जिन पर कम चर्चा होती है।",30,"Moody cinematic investigation scene, silhouettes, slow tracking shot, 16:9"],["नतीजे","इस घटना का असर आने वाली पीढ़ियों तक महसूस किया गया।",20,"Wide cinematic montage showing consequences, dramatic lighting, 16:9"],["समापन","इतिहास हमें सवाल पूछना और तथ्यों को समझना सिखाता है।",15,"Wide cinematic closing shot, atmospheric lighting, slow camera pullback, 16:9"]];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmt=n=>{n=Math.max(0,Math.round(n));return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")};
-function render(){let list=$("sceneList");list.innerHTML="";scenes.forEach((s,i)=>{let d=document.createElement("div");d.className="scene";d.innerHTML=`<div class="sceneTop"><b>${i+1}. ${esc(s.title)}</b><div class="sceneBtns"><button data-up="${i}">↑</button><button data-down="${i}">↓</button><button data-del="${i}">✕</button></div></div><label>Scene का नाम</label><input data-f="title" data-i="${i}" value="${esc(s.title)}"><label>Narration</label><textarea data-f="narration" data-i="${i}">${esc(s.narration)}</textarea><label>अवधि (सेकंड)</label><input type="number" min="2" max="3600" data-f="duration" data-i="${i}" value="${s.duration}"><label>Visual / 3D Prompt (निर्देश)</label><textarea data-f="prompt" data-i="${i}">${esc(s.prompt)}</textarea><label>Scene की फोटो / इमेज (वैकल्पिक)</label><input type="file" accept="image/*" data-img="${i}">`;list.appendChild(d)});
-let total=scenes.reduce((a,s)=>a+(+s.duration||0),0);$("totalTime").textContent="कुल अवधि: "+fmt(total);$("timeline").innerHTML=scenes.map((s,i)=>`<div class="clip">${i+1}. ${esc(s.title)}<small>${fmt(s.duration)}</small></div>`).join("")}
-function reset(){scenes=demo.map((a,i)=>({id:i+1,title:a[0],narration:a[1],duration:a[2],prompt:a[3]}));images={};render()}reset();
-$("sceneList").addEventListener("input",e=>{let i=+e.target.dataset.i,f=e.target.dataset.f;if(f&&scenes[i]){scenes[i][f]=f==="duration"?Math.max(2,+e.target.value||2):e.target.value;let clip=$("timeline").children[i];if(clip)clip.innerHTML=`${i+1}. ${esc(scenes[i].title)}<small>${fmt(scenes[i].duration)}</small>`;$("totalTime").textContent="कुल अवधि: "+fmt(scenes.reduce((a,s)=>a+(+s.duration||0),0))}});
-$("sceneList").addEventListener("change",e=>{if(e.target.dataset.img!==undefined&&e.target.files[0]){let i=+e.target.dataset.img,r=new FileReader();r.onload=()=>{images[i]=r.result;};r.readAsDataURL(e.target.files[0])}});
-$("sceneList").addEventListener("click",e=>{let u=e.target.dataset.up,d=e.target.dataset.down,x=e.target.dataset.del;if(u!==undefined){let i=+u;if(i>0)[scenes[i-1],scenes[i]]=[scenes[i],scenes[i-1]];render()}if(d!==undefined){let i=+d;if(i<scenes.length-1)[scenes[i+1],scenes[i]]=[scenes[i],scenes[i+1]];render()}if(x!==undefined){scenes.splice(+x,1);render()}});
-$("addScene").onclick=()=>{scenes.push({id:Date.now(),title:"नया Scene",narration:"यहाँ narration लिखें।",duration:15,prompt:"Cinematic documentary visual, 16:9"});render()};
-$("resetScenes").onclick=reset;$("autoMode").onclick=()=>{mode="auto";$("autoMode").classList.add("selected");$("manualMode").classList.remove("selected")};$("manualMode").onclick=()=>{mode="manual";$("manualMode").classList.add("selected");$("autoMode").classList.remove("selected")};
-$("sampleScript").onclick=()=>{$("script").value="आज हम एक अनोखी ऐतिहासिक कहानी की पड़ताल करेंगे।\\nइस कहानी की शुरुआत कई दशक पहले हुई थी।\\nपुराने दस्तावेज और गवाह हमें उस समय की परिस्थितियों के बारे में बताते हैं।\\nइस घटना ने समाज और आने वाली पीढ़ियों पर गहरा प्रभाव छोड़ा।\\nआइए तथ्यों को समझें और इस कहानी से मिलने वाले सबक पर विचार करें।"};
-$("makeScenes").onclick=()=>{let t=$("script").value.trim();if(!t)return alert("पहले स्क्रिप्ट लिखें या Demo स्क्रिप्ट भरें।");let p=t.split(/\\n+|(?<=[।!?])\\s+/).map(x=>x.trim()).filter(Boolean);scenes=p.map((x,i)=>({id:Date.now()+i,title:"Scene "+(i+1),narration:x,duration:Math.max(8,Math.min(90,Math.round(x.length/7))),prompt:"Cinematic documentary visualization for: "+x.slice(0,130)+", realistic lighting, 16:9"}));images={};render()};
-function download(blob,name){let u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}
-$("exportPlan").onclick=()=>download(new Blob([JSON.stringify({title:$("projectTitle").value,mode,scenes},null,2)],{type:"application/json"}),"documentary-edit-plan.json");
-$("speakPreview").onclick=()=>{if(!("speechSynthesis"in window))return alert("Text-to-Speech उपलब्ध नहीं है।");speechSynthesis.cancel();let u=new SpeechSynthesisUtterance($("script").value||scenes.map(s=>s.narration).join(" "));u.lang="hi-IN";u.rate=.92;speechSynthesis.speak(u)};
-const mimeList=["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"],mime=window.MediaRecorder?mimeList.find(x=>MediaRecorder.isTypeSupported(x)):"";
-$("formatInfo").textContent=mime?"ब्राउज़र आउटपुट: "+mime.split(";")[0]:"इस ब्राउज़र में MediaRecorder उपलब्ध नहीं है। Chrome अपडेट करें।";
-function linesFor(ctx,text,max){let out=[],line="";for(let word of String(text).split(/\\s+/)){let test=line?line+" "+word:word;if(ctx.measureText(test).width>max&&line){out.push(line);line=word}else line=test}if(line)out.push(line);return out}
-function paint(ctx,w,h,s,index,progress,total,img){let g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,["#102e4c","#342047","#17414a","#473021"][index%4]);g.addColorStop(1,"#070e1a");ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
-if(img){let sc=Math.max(w/img.width,h/img.height),iw=img.width*sc,ih=img.height*sc;ctx.save();ctx.globalAlpha=.34;ctx.drawImage(img,(w-iw)/2,(h-ih)/2,iw,ih);ctx.restore()}
-ctx.fillStyle="rgba(0,0,0,.38)";ctx.fillRect(0,0,w,h);ctx.fillStyle="#6de6df";ctx.font=`bold ${Math.round(w*.021)}px sans-serif`;ctx.fillText("AI DOCUMENTARY STUDIO",w*.065,h*.12);
-ctx.fillStyle="#fff";ctx.font=`bold ${Math.round(w*.05)}px sans-serif`;linesFor(ctx,s.title,w*.86).slice(0,2).forEach((l,i)=>ctx.fillText(l,w*.065,h*.34+i*h*.07));
-ctx.fillStyle="#e0e8f4";ctx.font=`${Math.round(w*.026)}px sans-serif`;linesFor(ctx,s.narration,w*.86).slice(0,4).forEach((l,i)=>ctx.fillText(l,w*.065,h*.57+i*h*.05));
-ctx.fillStyle="rgba(255,255,255,.25)";ctx.fillRect(w*.065,h*.88,w*.87,5);ctx.fillStyle="#4ce0d2";ctx.fillRect(w*.065,h*.88,w*.87*Math.min(1,progress/total),5);
-ctx.fillStyle="#cbd8e9";ctx.font=`${Math.round(w*.018)}px sans-serif`;ctx.fillText(`${index+1} / ${scenes.length}`,w*.065,h*.94)}
-$("renderBtn").onclick=async()=>{if(busy)return;if(!scenes.length)return alert("पहले Scene जोड़ें।");if(!mime)return alert("Chrome के नए वर्जन में खोलें; इस ब्राउज़र में वीडियो रिकॉर्डिंग उपलब्ध नहीं है।");
-let [w,h]=$("resolution").value.split("x").map(Number),fps=+$("fps").value,canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;let ctx=canvas.getContext("2d"),stream=canvas.captureStream(fps),ac=null,els=[];
-try{let voice=$("voiceFile").files[0],music=$("musicFile").files[0];if(voice||($("musicOn").checked&&music)){ac=new(window.AudioContext||window.webkitAudioContext)();let dest=ac.createMediaStreamDestination();async function add(file,gainVal){if(!file)return;let el=new Audio(URL.createObjectURL(file));el.loop=true;let src=ac.createMediaElementSource(el),gain=ac.createGain();gain.gain.value=gainVal;src.connect(gain).connect(dest);els.push(el)}await add(voice,1);if($("musicOn").checked)await add(music,.16);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));await ac.resume()}
-let rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:w===1280?3000000:1500000}),chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-let duration=$("testMode").value==="test"?5:0,total=scenes.reduce((a,s)=>a+(duration||Math.max(2,+s.duration||2)),0),done=0;busy=true;$("renderBtn").disabled=true;$("downloadLink").classList.add("hidden");$("progressBar").style.width="0%";$("status").textContent="Render शुरू… पेज खुला रखें।";rec.start(1000);els.forEach(e=>e.play().catch(()=>{}));
-for(let i=0;i<scenes.length;i++){let s=scenes[i],seconds=duration||Math.max(2,+s.duration||2),ms=seconds*1000,start=performance.now(),img=null;if(images[i]){img=new Image();img.src=images[i];await new Promise(r=>{img.onload=r;img.onerror=r})}
-while(performance.now()-start<ms){let elapsed=(performance.now()-start)/1000;paint(ctx,w,h,s,i,done+elapsed,total,img);let pct=Math.min(99,Math.round((done+elapsed)/total*100));$("progressBar").style.width=pct+"%";$("status").textContent=`Render ${pct}% • Scene ${i+1}/${scenes.length}`;await new Promise(r=>setTimeout(r,Math.max(12,1000/fps)))}done+=seconds}
-rec.stop();await new Promise(r=>rec.addEventListener("stop",r,{once:true}));els.forEach(e=>{e.pause();URL.revokeObjectURL(e.src)});if(ac)await ac.close();let ext=mime.includes("mp4")?"mp4":"webm",blob=new Blob(chunks,{type:mime.split(";")[0]}),url=URL.createObjectURL(blob);$("downloadLink").href=url;$("downloadLink").download=($("projectTitle").value||"documentary").replace(/[^\\w\\u0900-\\u097F-]+/g,"-")+"."+ext;$("downloadLink").textContent="⬇ वीडियो डाउनलोड करें ("+ext.toUpperCase()+")";$("downloadLink").classList.remove("hidden");$("progressBar").style.width="100%";$("status").textContent="वीडियो तैयार है!";busy=false;$("renderBtn").disabled=false;
-}catch(err){console.error(err);busy=false;$("renderBtn").disabled=false;$("status").textContent="Render में समस्या: "+err.message;alert("Render असफल हुआ। 480p और टेस्ट मोड से दोबारा कोशिश करें।")}};
-if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+const $ = (id) => document.getElementById(id);
+let scenes = [];
+let mode = "automatic";
+let voiceUrl = null, musicUrl = null;
+
+const demoScenes = [
+  ["ओपनिंग हुक", 30, "Cinematic aerial establishing shot, dramatic atmosphere, 16:9"],
+  ["ऐतिहासिक पृष्ठभूमि", 240, "Historical reconstruction, detailed environment, cinematic camera, 16:9"],
+  ["मुख्य सबूत", 300, "Close-up of maps, artifacts and archival documents, documentary lighting, 16:9"],
+  ["गहरी पड़ताल", 360, "3D explanatory visualization of the central mystery, smooth camera, 16:9"],
+  ["आज का प्रभाव", 240, "Present-day location, realistic documentary visuals, 16:9"],
+  ["निष्कर्ष", 180, "Wide cinematic closing shot, atmospheric lighting, 16:9"]
+];
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[c]);
+}
+function formatTime(seconds) {
+  seconds = Math.max(0, Math.floor(Number(seconds) || 0));
+  return String(Math.floor(seconds / 60)).padStart(2,"0") + ":" + String(seconds % 60).padStart(2,"0");
+}
+function totalSeconds() {
+  return scenes.reduce((sum, scene) => sum + (Number(scene.duration) || 0), 0);
+}
+function updateTimeline() {
+  const total = totalSeconds();
+  $("totalTime").textContent = formatTime(total);
+  $("timeline").innerHTML = scenes.map((s,i) =>
+    `<div class="clip" style="flex:${Math.max(1, Number(s.duration)||1)}">${i+1}. ${escapeHtml(s.title)}<br>${formatTime(s.duration)}</div>`
+  ).join("");
+}
+function renderScenes() {
+  $("sceneList").innerHTML = scenes.map((s,i) => `
+    <article class="scene">
+      <div class="sceneTop"><b>SCENE ${i+1}</b><div class="sceneActions">
+        <button type="button" data-up="${i}" aria-label="ऊपर">↑</button>
+        <button type="button" data-down="${i}" aria-label="नीचे">↓</button>
+        <button type="button" data-delete="${i}" aria-label="हटाएँ">✕</button>
+      </div></div>
+      <label>सीन का नाम</label><input data-title="${i}" value="${escapeHtml(s.title)}">
+      <label>अवधि (सेकंड)</label><input type="number" min="5" max="1800" data-duration="${i}" value="${Number(s.duration)||60}">
+      <label>विजुअल / 3D प्रॉम्प्ट</label><textarea rows="2" data-prompt="${i}">${escapeHtml(s.prompt || "")}</textarea>
+    </article>`).join("");
+
+  $("sceneList").querySelectorAll("[data-title]").forEach(el => el.addEventListener("input", () => {
+    scenes[+el.dataset.title].title = el.value; updateTimeline();
+  }));
+  $("sceneList").querySelectorAll("[data-duration]").forEach(el => el.addEventListener("change", () => {
+    scenes[+el.dataset.duration].duration = Math.max(5, Math.min(1800, Number(el.value)||5)); renderScenes();
+  }));
+  $("sceneList").querySelectorAll("[data-prompt]").forEach(el => el.addEventListener("input", () => {
+    scenes[+el.dataset.prompt].prompt = el.value;
+  }));
+  $("sceneList").querySelectorAll("[data-delete]").forEach(el => el.addEventListener("click", () => {
+    scenes.splice(+el.dataset.delete,1); renderScenes();
+  }));
+  $("sceneList").querySelectorAll("[data-up]").forEach(el => el.addEventListener("click", () => moveScene(+el.dataset.up,-1)));
+  $("sceneList").querySelectorAll("[data-down]").forEach(el => el.addEventListener("click", () => moveScene(+el.dataset.down,1)));
+  updateTimeline();
+}
+function moveScene(index, delta) {
+  const target = index + delta;
+  if (target < 0 || target >= scenes.length) return;
+  [scenes[index], scenes[target]] = [scenes[target], scenes[index]];
+  renderScenes();
+}
+function loadDemoScenes() {
+  scenes = demoScenes.map(([title,duration,prompt]) => ({title,duration,prompt}));
+  renderScenes();
+}
+function showSection(id) {
+  const section = $(id);
+  if (section) section.scrollIntoView({behavior:"smooth", block:"start"});
+}
+document.querySelectorAll(".tabs a").forEach(link => {
+  link.addEventListener("click", event => {
+    const id = link.getAttribute("href").slice(1);
+    if ($(id)) {
+      event.preventDefault();
+      history.replaceState(null, "", "#" + id);
+      showSection(id);
+    }
+  });
+});
+
+$("sampleScript").addEventListener("click", () => {
+  $("script").value = "भारत का इतिहास अनेक रहस्यों और अद्भुत घटनाओं से भरा है।\\nइस डॉक्यूमेंट्री में हम इस विषय की पृष्ठभूमि, महत्वपूर्ण घटनाओं और उपलब्ध प्रमाणों को समझेंगे।\\nविशेषज्ञों के विचार और आज के समय में इसके प्रभाव की पड़ताल करेंगे।\\nअंत में तथ्यों के आधार पर निष्कर्ष प्रस्तुत करेंगे।";
+});
+$("makeScenes").addEventListener("click", () => {
+  const script = $("script").value.trim();
+  if (!script) { alert("पहले अपनी स्क्रिप्ट पेस्ट करें या Demo स्क्रिप्ट दबाएँ।"); return; }
+  const chunks = script.split(/\n+|(?<=[।.!?])\s+/).map(x=>x.trim()).filter(Boolean);
+  scenes = chunks.map((text,i) => ({
+    title: text.length > 42 ? text.slice(0,42) + "…" : text,
+    narration: text,
+    duration: Math.max(15, Math.min(180, text.split(/\s+/).length * 3)),
+    prompt: "Cinematic documentary visual for: " + text
+  }));
+  renderScenes(); showSection("editor");
+});
+$("autoMode").addEventListener("click", () => {
+  mode="automatic"; $("autoMode").classList.add("selected"); $("manualMode").classList.remove("selected");
+});
+$("manualMode").addEventListener("click", () => {
+  mode="manual"; $("manualMode").classList.add("selected"); $("autoMode").classList.remove("selected");
+});
+$("addScene").addEventListener("click", () => {
+  scenes.push({title:"नया सीन",duration:60,prompt:"Cinematic documentary scene, 16:9"}); renderScenes();
+});
+$("resetScenes").addEventListener("click", loadDemoScenes);
+$("exportPlan").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify({project:$("projectTitle").value,mode,scenes},null,2)],{type:"application/json"});
+  const url = URL.createObjectURL(blob); const a=document.createElement("a");
+  a.href=url; a.download="documentary-edit-plan.json"; a.click(); URL.revokeObjectURL(url);
+});
+$("voiceFile").addEventListener("change", e => {
+  if (voiceUrl) URL.revokeObjectURL(voiceUrl);
+  voiceUrl = e.target.files[0] ? URL.createObjectURL(e.target.files[0]) : null;
+});
+$("musicFile").addEventListener("change", e => {
+  if (musicUrl) URL.revokeObjectURL(musicUrl);
+  musicUrl = e.target.files[0] ? URL.createObjectURL(e.target.files[0]) : null;
+});
+$("speakPreview").addEventListener("click", () => {
+  if (!("speechSynthesis" in window)) { alert("इस ब्राउज़र में Voice Preview उपलब्ध नहीं है।"); return; }
+  const text = $("script").value.trim();
+  if (!text) { alert("पहले स्क्रिप्ट लिखें।"); return; }
+  speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text); utterance.lang="hi-IN"; speechSynthesis.speak(utterance);
+});
+
+async function renderVideo() {
+  if (!scenes.length) { alert("पहले Demo Scenes या स्क्रिप्ट से Scenes बनाएँ।"); return; }
+  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) {
+    alert("आपके ब्राउज़र में वीडियो रिकॉर्डिंग सपोर्ट नहीं है। Chrome के नए वर्जन में खोलें।"); return;
+  }
+  const btn=$("renderBtn"), status=$("status"), bar=$("progressBar");
+  btn.disabled=true; status.textContent="वीडियो तैयार हो रहा है…"; bar.style.width="0%";
+  let audioContext=null, stream=null, recorder=null, chunks=[];
+  try {
+    const [w,h]=$("resolution").value.split("x").map(Number);
+    const fps=Number($("fps").value)||24;
+    const test=$("testMode").value==="test";
+    const canvas=document.createElement("canvas"); canvas.width=w; canvas.height=h;
+    const ctx=canvas.getContext("2d");
+    stream=canvas.captureStream(fps);
+    const audioTracks=[];
+    if (voiceUrl || (musicUrl && $("musicOn").checked)) {
+      audioContext=new (window.AudioContext||window.webkitAudioContext)();
+      const destination=audioContext.createMediaStreamDestination();
+      async function addAudio(url, volume) {
+        const audio=new Audio(url); audio.loop=true; audio.volume=volume;
+        await audio.play();
+        const source=audioContext.createMediaElementSource(audio); source.connect(destination);
+        return audio;
+      }
+      if (voiceUrl) await addAudio(voiceUrl,1);
+      if (musicUrl && $("musicOn").checked) await addAudio(musicUrl,0.22);
+      destination.stream.getAudioTracks().forEach(t=>audioTracks.push(t));
+    }
+    audioTracks.forEach(t=>stream.addTrack(t));
+    const mime=["video/mp4;codecs=h264,aac","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"].find(t=>MediaRecorder.isTypeSupported(t));
+    recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);
+    recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+    const finished=new Promise(resolve=>recorder.onstop=resolve);
+    recorder.start(1000);
+    const durations=scenes.map(s=>test?5:Math.max(5,Number(s.duration)||30));
+    const total=durations.reduce((a,b)=>a+b,0);
+    let elapsed=0;
+    for (let i=0;i<scenes.length;i++) {
+      const scene=scenes[i], duration=durations[i], start=performance.now();
+      while (performance.now()-start < duration*1000) {
+        const gradient=ctx.createLinearGradient(0,0,w,h);
+        gradient.addColorStop(0,"#10233d"); gradient.addColorStop(1,"#07101d");
+        ctx.fillStyle=gradient; ctx.fillRect(0,0,w,h);
+        ctx.fillStyle="#69e1d2"; ctx.font=`bold ${Math.round(w*.025)}px sans-serif`;
+        ctx.fillText(`SCENE ${i+1} / ${scenes.length}`,w*.07,h*.18);
+        ctx.fillStyle="#ffffff"; ctx.font=`bold ${Math.round(w*.045)}px sans-serif`;
+        wrapText(ctx,scene.title,w*.07,h*.38,w*.84,Math.round(w*.06));
+        ctx.fillStyle="#b8c8dc"; ctx.font=`${Math.round(w*.021)}px sans-serif`;
+        wrapText(ctx,scene.prompt||"",w*.07,h*.68,w*.84,Math.round(w*.032));
+        await new Promise(r=>setTimeout(r,1000/fps));
+        const progress=Math.min(100,((elapsed+(performance.now()-start)/1000)/total)*100);
+        bar.style.width=progress+"%"; status.textContent=`Scene ${i+1}/${scenes.length} — ${Math.round(progress)}%`;
+      }
+      elapsed+=duration;
+    }
+    recorder.stop(); await finished;
+    const type=recorder.mimeType||"video/webm";
+    const blob=new Blob(chunks,{type});
+    const url=URL.createObjectURL(blob);
+    const a=$("downloadLink"); a.href=url; a.download=type.includes("mp4")?"documentary.mp4":"documentary.webm";
+    a.classList.remove("hidden"); a.textContent="वीडियो डाउनलोड करें";
+    status.textContent="वीडियो तैयार है। नीचे डाउनलोड लिंक दबाएँ।"; bar.style.width="100%";
+  } catch(err) {
+    console.error(err); status.textContent="Render नहीं हो पाया: "+(err.message||"Browser error");
+    alert("Render में समस्या आई। Chrome में पेज खुला रखें और छोटी Test Render से शुरू करें।");
+  } finally {
+    if (stream) stream.getTracks().forEach(t=>t.stop());
+    if (audioContext) await audioContext.close().catch(()=>{});
+    btn.disabled=false;
+  }
+}
+function wrapText(ctx,text,x,y,maxWidth,lineHeight) {
+  const words=String(text).split(/\s+/); let line="";
+  for (const word of words) {
+    const test=line?line+" "+word:word;
+    if (ctx.measureText(test).width>maxWidth && line) {ctx.fillText(line,x,y);line=word;y+=lineHeight;}
+    else line=test;
+  }
+  if(line) ctx.fillText(line,x,y);
+}
+$("renderBtn").addEventListener("click",renderVideo);
+loadDemoScenes();
