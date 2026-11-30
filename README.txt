@@ -1,30 +1,32 @@
-AI DOCUMENTARY STUDIO V6 FREE
+AI DOCUMENTARY STUDIO V7 BETA
 =============================
 
-INSTALL
-1. GitHub repository खोलें.
-2. Root folder में index.html, style.css और app.js replace करें.
-3. README.txt भी replace करें.
-4. Commit changes करें और GitHub Pages deploy होने दें.
-5. Chrome में वेबसाइट खोलें; जरूरत हो तो hard refresh करें.
+INSTALL ON GITHUB PAGES
+1. Open your GitHub repository: AI-Documentary-Studio-.
+2. Replace root index.html, style.css, app.js and README.txt with these V7 files.
+3. Commit changes and wait for GitHub Pages deployment.
+4. Open the website in Chrome and refresh.
 
-V6 FREE FEATURES
-- Existing script-to-scenes, automatic/manual scene editing, timeline and Wikimedia Commons image search.
-- हर Scene में AI Image Prompt बनता है; Prompt copy करके ChatGPT या Gemini खोल सकते हैं. वहाँ बनी तस्वीर डाउनलोड करके उसी Scene में upload करें.
-- No paid API, no API key, no subscription. AI image generation बाहरी ChatGPT/Gemini साइट पर user action से होगी; GitHub Pages app खुद AI image generation API नहीं चलाता.
-- Auto Background Music: ऐप Web Audio से original synthesized instrumental score बनाता है और चुने जाने पर video export में audio track जोड़ता है. यह बाहरी copyrighted music file नहीं है.
-- Optional user-supplied music file.
-- Hindi Speech Preview remains preview-only. Browser SpeechSynthesis audio data को web app सामान्य रूप से export नहीं कर सकता; इसलिए V6 इसे narration audio के रूप में शामिल होने का झूठा दावा नहीं करता. Narration के लिए अलग TTS audio file/service आवश्यक है. Microphone recording feature हटाया गया है.
-- Export is blocked if any scene has no image, or if a selected image fails to load.
+V7 CHANGES
+- Keeps V6.1 script-to-scenes, scene editor, Wikimedia image search, AI image prompt, automatic original background music, optional music upload, and video export.
+- Each scene now has an emotion selector: normal/calm, historical/serious, suspense, sad/emotional, inspiring, energetic.
+- Each scene has a Male/Female voice preference field. Browser speech preview tries to choose a matching Hindi system voice when the device exposes one. Voice availability/names vary by Android/browser.
+- Each scene accepts a narration MP3/WAV file. Uploaded scene narration is mixed into the exported video.
+- Background music is automatically ducked (lowered) while a scene narration audio file is playing, then raised again between narrated scenes.
+- Narration is optional per scene; a scene without an audio file will not have spoken narration.
+
+IMPORTANT AI VOICE LIMITATION
+This V7 ZIP does NOT contain an automatic AI text-to-speech generator. GitHub Pages is static hosting and cannot securely keep a private TTS API key. Browser SpeechSynthesis preview cannot be captured as an exportable narration track. Therefore, for now, generate each scene's Hindi narration as MP3/WAV using a TTS service and upload it to that scene. The emotion and gender settings are scene metadata / preview preferences; they do not automatically transform the uploaded voice. No paid service or API key is silently used. A real automatic AI voice generator requires choosing a TTS provider and connecting a secure backend or a provider-supported public endpoint.
+
+TEST BEFORE PUBLISHING
+1. Use a short script (2 scenes), add a picture to each scene.
+2. Generate two Hindi narration MP3/WAV files and upload one to each scene.
+3. Keep Auto Music enabled and Test Mode enabled.
+4. Render, download, and play the result. Check that both narration clips are audible and music is quieter while narration plays.
+5. Test on the target Android phone. Static validation cannot guarantee the phone's codec/audio behavior.
 
 LIMITATIONS
-- ChatGPT/Gemini availability and image-generation limits are controlled by those services and may require sign-in.
-- Wikimedia image availability and CORS vary; check each image licence/attribution before publishing.
-- Browser MediaRecorder format varies (MP4/WebM). Long renders may fail on Android; use Test Mode first and shorter sections.
-- Auto Music is a simple original synthesized ambient score, not a full studio soundtrack.
-- This is a static browser app; no files are uploaded to a server automatically.
-
-TEST
-- Check scene image search, AI prompt/copy buttons, upload an image into a scene, and ensure missing-image scenes block export.
-- Run a short Test Mode render with Auto Music enabled; play the downloaded file and confirm audible audio.
-- Static syntax/ZIP validation does not replace testing on the target Android phone.
+- Android MediaRecorder may export WebM or MP4 depending on browser support.
+- Long documentary renders can fail or consume substantial phone memory; test short sections first.
+- Scene narration audio is played from the start of each scene; set scene duration long enough for the narration clip.
+- This browser app does not upload user media to a server.
