@@ -1,8 +1,1 @@
-{
-  "name": "AI Documentary Studio",
-  "short_name": "Doc Studio",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#090d18",
-  "theme_color": "#090d18"
-}
+{"name": "AI Documentary Studio V3", "short_name": "Doc Studio", "start_url": "./", "display": "standalone", "background_color": "#080d19", "theme_color": "#080d19", "lang": "hi", "description": "Documentary scene editor and local video renderer"}
