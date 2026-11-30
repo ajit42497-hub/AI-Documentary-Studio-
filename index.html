@@ -1,7 +1,78 @@
-<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08101f"><title>AI Documentary Studio V4</title><link rel="stylesheet" href="style.css"></head><body>
-<header><b>✦ AI DOCUMENTARY STUDIO</b><span>V4</span></header><main><section class="hero"><small>AUTOMATIC DOCUMENTARY WORKSPACE</small><h1>अपनी डॉक्यूमेंट्री बनाओ</h1><p>स्क्रिप्ट से Scenes बनाएँ, इंटरनेट से तस्वीरें Auto खोजें और वीडियो Render करें।</p></section>
-<nav><a href="#project">प्रोजेक्ट</a><a href="#editor">सीन एडिटर</a><a href="#audio">ऑडियो</a><a href="#render">वीडियो बनाओ</a></nav>
-<section id="project" class="panel"><h2>1. प्रोजेक्ट</h2><label>डॉक्यूमेंट्री का नाम</label><input id="projectTitle" placeholder="जैसे: सिंधु घाटी सभ्यता"><label>स्क्रिप्ट / नैरेशन</label><textarea id="script" placeholder="अपनी स्क्रिप्ट यहाँ लिखें या पेस्ट करें"></textarea><button id="sample">Demo स्क्रिप्ट</button> <button id="makeScenes">स्क्रिप्ट से Scenes बनाएँ</button></section>
-<section id="editor" class="panel"><h2>2. Scene Editor और Auto तस्वीरें</h2><p>हर Scene के लिए Wikimedia Commons से तस्वीरें खोजी जाएँगी। पहली तस्वीर अपने आप चुनी जाएगी। तस्वीरों का लाइसेंस/क्रेडिट देखें।</p><button id="autoImages">सभी Scenes की तस्वीरें Auto खोजें</button> <button id="addScene">+ Scene</button> <button id="demo">Demo Scenes</button><div id="sceneList"></div><h3>Timeline <span id="total">00:00</span></h3><div id="timeline"></div></section>
-<section id="audio" class="panel"><h2>3. Voiceover और Music</h2><label>Voiceover MP3/WAV</label><input id="voice" type="file" accept="audio/*"><label>Background Music</label><input id="music" type="file" accept="audio/*"><p class="warning">इस V4 में Auto तस्वीरें हैं। AI हिंदी Voiceover अभी कनेक्ट नहीं है; फिलहाल Voiceover फाइल अपलोड करें।</p></section>
-<section id="render" class="panel"><h2>4. वीडियो Render</h2><label>Resolution</label><select id="resolution"><option value="1280x720">720p</option><option value="854x480">480p</option></select><label>Render Mode</label><select id="mode"><option value="test">5 सेकंड प्रति Scene (टेस्ट)</option><option value="full">पूरी अवधि</option></select><button id="render" class="primary">▶ वीडियो बनाओ</button><div class="bar"><div id="progress"></div></div><p id="status">पहले तस्वीरें Auto खोजें, फिर वीडियो बनाएँ।</p><a id="download" hidden>वीडियो डाउनलोड करें</a><p class="warning">यह तस्वीरों से स्लाइड-शो बनाता है, AI moving video clips नहीं। GitHub Pages static hosting है; AI Voice/API के लिए अलग backend चाहिए।</p></section></main><footer>AI DOCUMENTARY STUDIO V4</footer><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08101f">
+<title>AI Documentary Studio V5</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div><div class="brand">✦ AI DOCUMENTARY STUDIO</div><div class="sub">V5 • Auto scenes • Auto images • Video editor</div></div>
+  <span class="version">V5</span>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">DOCUMENTARY WORKSPACE</p>
+    <h1>अपनी डॉक्यूमेंट्री बनाओ</h1>
+    <p>विषय लिखें, Scenes तैयार करें, तस्वीरें खोजें और वीडियो बनाएं।</p>
+  </section>
+
+  <nav class="tabs">
+    <a href="#project">प्रोजेक्ट</a><a href="#editor">Scenes</a><a href="#audio">आवाज़</a><a href="#render">Render</a>
+  </nav>
+
+  <section class="panel" id="project">
+    <div class="sectionHead"><h2>1. प्रोजेक्ट शुरू करें</h2><span class="tag">START</span></div>
+    <label>डॉक्यूमेंट्री का विषय / नाम</label>
+    <input id="projectTitle" placeholder="जैसे: सिंधु घाटी सभ्यता">
+    <label>स्क्रिप्ट / नैरेशन (हिंदी)</label>
+    <textarea id="script" rows="8" placeholder="अपनी स्क्रिप्ट यहाँ लिखें या पेस्ट करें। हर पैराग्राफ/वाक्य से Scene बनेगा।"></textarea>
+    <div class="actions">
+      <button class="secondary" id="sampleScript">डेमो स्क्रिप्ट भरें</button>
+      <button class="primary" id="makeScenes">स्क्रिप्ट से Scenes बनाएं</button>
+    </div>
+    <div class="notice">ध्यान दें: GitHub Pages पर बिना AI API/backend के किसी विषय पर तथ्य-जाँची हुई पूरी AI स्क्रिप्ट अपने-आप नहीं लिखी जा सकती। यहाँ दी गई स्क्रिप्ट को Scenes में बाँटा जाता है।</div>
+  </section>
+
+  <section class="panel" id="editor">
+    <div class="sectionHead"><h2>2. Scene Editor और तस्वीरें</h2><span class="tag">AUTO / MANUAL</span></div>
+    <div class="mode"><button id="autoMode" class="modeBtn selected">Automatic</button><button id="manualMode" class="modeBtn">Manual</button></div>
+    <div class="actions">
+      <button class="secondary" id="findAll">सभी Scenes की तस्वीरें खोजें</button>
+      <button class="secondary" id="addScene">＋ Scene जोड़ें</button>
+      <button class="ghost" id="resetScenes">Demo Scenes</button>
+    </div>
+    <p id="imageStatus" class="hint">तस्वीरें Wikimedia Commons से खोजी जाएँगी। इंटरनेट कनेक्शन जरूरी है।</p>
+    <div id="sceneList" class="sceneList"></div>
+    <div class="timelineBox"><div class="sectionHead"><b>Timeline</b><span id="totalTime">00:00</span></div><div id="timeline" class="timeline"></div></div>
+  </section>
+
+  <section class="panel" id="audio">
+    <div class="sectionHead"><h2>3. Voiceover और Music</h2><span class="tag">AUDIO</span></div>
+    <label>Voiceover MP3 / WAV (वीडियो में आवाज़ के लिए)</label><input id="voiceFile" type="file" accept="audio/*">
+    <label>Background Music MP3 / WAV (वैकल्पिक)</label><input id="musicFile" type="file" accept="audio/*">
+    <label class="check"><input type="checkbox" id="musicOn" checked> Background Music शामिल करें</label>
+    <button class="secondary" id="speakPreview">हिंदी आवाज़ का Preview सुनें</button>
+    <p class="notice">Preview आपके मोबाइल/ब्राउज़र की उपलब्ध हिंदी आवाज़ सुनाता है; यह आवाज़ वीडियो में रिकॉर्ड नहीं होती। वीडियो में narration जोड़ने के लिए Voiceover फाइल अपलोड करें। इस फ्री V5 में AI Voice API नहीं जुड़ी है।</p>
+  </section>
+
+  <section class="panel" id="render">
+    <div class="sectionHead"><h2>4. वीडियो Render करें</h2><span class="tag green">ON DEVICE</span></div>
+    <div class="grid2">
+      <div><label>Resolution</label><select id="resolution"><option value="1280x720">HD 720p</option><option value="854x480" selected>480p (मोबाइल के लिए)</option></select></div>
+      <div><label>FPS</label><select id="fps"><option>24</option><option>30</option></select></div>
+    </div>
+    <label>Render Mode</label><select id="testMode"><option value="test">टेस्ट: हर Scene 5 सेकंड</option><option value="normal">पूरी अवधि</option></select>
+    <div id="formatInfo" class="notice">ब्राउज़र जाँचा जा रहा है…</div>
+    <button class="primary wide" id="renderBtn">▶ वीडियो बनाएं</button>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p id="status" class="status">पहले टेस्ट Render करें।</p>
+    <a id="downloadLink" class="download hidden">वीडियो डाउनलोड करें</a>
+    <div class="warning"><b>वास्तविक सीमाएँ:</b> यह V5 तस्वीरों, टेक्स्ट और अपलोड किए गए ऑडियो से स्लाइडशो वीडियो बनाता है; AI moving video clips, AI research/script और cloud AI voice नहीं बनाता। MP4/WebM का चुनाव आपके Chrome की क्षमता पर निर्भर है। 20–30 मिनट का Render मोबाइल पर रुक सकता है; पहले 5 सेकंड वाला टेस्ट करें। Wikimedia तस्वीरों के लाइसेंस/क्रेडिट जाँचें।</div>
+  </section>
+  <footer>AI DOCUMENTARY STUDIO V5 • Local browser rendering</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
