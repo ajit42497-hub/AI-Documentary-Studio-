@@ -1,32 +1,33 @@
-AI DOCUMENTARY STUDIO V7 BETA
-=============================
+AI DOCUMENTARY STUDIO V7.1 — AUTOMATIC HINDI NARRATION
+====================================================
 
-INSTALL ON GITHUB PAGES
-1. Open your GitHub repository: AI-Documentary-Studio-.
-2. Replace root index.html, style.css, app.js and README.txt with these V7 files.
-3. Commit changes and wait for GitHub Pages deployment.
-4. Open the website in Chrome and refresh.
+INSTALL
+1. Extract this ZIP.
+2. Replace root index.html, style.css, app.js and README.txt in your GitHub Pages repository.
+3. Commit changes and wait for Pages deployment.
+4. Open the site in Chrome and refresh.
 
-V7 CHANGES
-- Keeps V6.1 script-to-scenes, scene editor, Wikimedia image search, AI image prompt, automatic original background music, optional music upload, and video export.
-- Each scene now has an emotion selector: normal/calm, historical/serious, suspense, sad/emotional, inspiring, energetic.
-- Each scene has a Male/Female voice preference field. Browser speech preview tries to choose a matching Hindi system voice when the device exposes one. Voice availability/names vary by Android/browser.
-- Each scene accepts a narration MP3/WAV file. Uploaded scene narration is mixed into the exported video.
-- Background music is automatically ducked (lowered) while a scene narration audio file is playing, then raised again between narrated scenes.
-- Narration is optional per scene; a scene without an audio file will not have spoken narration.
+AUTOMATIC NARRATION
+- Create Scenes from the script.
+- Press “सभी Scenes की AI Narration बनाएं”.
+- The app requests Hindi voices from TTS.ai and generates MP3 audio for each scene.
+- Voice gender defaults to Auto: sad/inspiring scenes choose female; other moods choose male. You can override per scene.
+- Emotion cues are sent with each request; actual expressiveness depends on the selected free model.
+- No audio file upload is required for generated narration. The per-scene audio upload remains optional as a manual override.
+- Generated narration is mixed into the exported video. Background music is reduced while narration plays.
 
-IMPORTANT AI VOICE LIMITATION
-This V7 ZIP does NOT contain an automatic AI text-to-speech generator. GitHub Pages is static hosting and cannot securely keep a private TTS API key. Browser SpeechSynthesis preview cannot be captured as an exportable narration track. Therefore, for now, generate each scene's Hindi narration as MP3/WAV using a TTS service and upload it to that scene. The emotion and gender settings are scene metadata / preview preferences; they do not automatically transform the uploaded voice. No paid service or API key is silently used. A real automatic AI voice generator requires choosing a TTS provider and connecting a secure backend or a provider-supported public endpoint.
+FREE SERVICE LIMITS
+- TTS.ai documentation states anonymous free requests are limited to 5,000 characters per IP per day and 500 characters per request, with a 10 requests/minute rate limit.
+- This app splits longer scene text into smaller requests and spaces requests to respect the published rate limit.
+- The TTS provider receives the narration text. Do not send confidential scripts.
+- Availability, Hindi voice list, browser CORS behavior, and free quota are controlled by the external provider and may change. No API key is embedded in the public GitHub repository.
 
-TEST BEFORE PUBLISHING
-1. Use a short script (2 scenes), add a picture to each scene.
-2. Generate two Hindi narration MP3/WAV files and upload one to each scene.
-3. Keep Auto Music enabled and Test Mode enabled.
-4. Render, download, and play the result. Check that both narration clips are audible and music is quieter while narration plays.
-5. Test on the target Android phone. Static validation cannot guarantee the phone's codec/audio behavior.
+TESTING
+- JavaScript syntax and HTML element IDs were statically checked.
+- This environment could not reach the TTS provider or run Android Chrome, so live TTS generation and Android export are NOT yet verified. First test with one short scene, then two scenes.
+- Confirm generated narration can be heard in preview/export before making a long documentary.
 
-LIMITATIONS
-- Android MediaRecorder may export WebM or MP4 depending on browser support.
-- Long documentary renders can fail or consume substantial phone memory; test short sections first.
-- Scene narration audio is played from the start of each scene; set scene duration long enough for the narration clip.
-- This browser app does not upload user media to a server.
+OTHER LIMITATIONS
+- GitHub Pages remains static hosting; TTS audio is requested directly from the provider's public anonymous free endpoint.
+- MediaRecorder export format depends on Android Chrome support (MP4/WebM).
+- Long renders may exceed mobile memory; test short videos first.

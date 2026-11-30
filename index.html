@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top"><div class="brand"><span class="mark">▶</span><div><b>AI DOCUMENTARY STUDIO</b><small>V7 · Emotional narration studio</small></div></div><span class="version">V7 BETA</span></header>
+<header class="top"><div class="brand"><span class="mark">▶</span><div><b>AI DOCUMENTARY STUDIO</b><small>V7.1 · Automatic Hindi AI narration</small></div></div><span class="version">V7.1 AUTO TTS</span></header>
 <main>
 <section class="panel"><div class="head"><span>01</span><div><h1>प्रोजेक्ट और स्क्रिप्ट</h1><p>अपनी स्क्रिप्ट डालें या Demo से शुरुआत करें।</p></div></div>
 <label for="projectTitle">वीडियो का नाम</label><input id="projectTitle" value="भारत का प्राचीन इतिहास" maxlength="120">
@@ -19,9 +19,10 @@
 <section class="panel"><div class="head"><span>03</span><div><h2>Emotional Narration और Background Music</h2><p>हर Scene के लिए voice style और narration audio जोड़ें।</p></div></div>
 <div class="music-card"><b>🎼 Automatic Background Music</b><p>वीडियो बनाते समय ऐप खुद original instrumental music बनाएगा। कोई बाहरी गाना या paid API नहीं।</p><label class="check"><input id="musicOn" type="checkbox" checked> वीडियो में मुफ्त Auto Music जोड़ें</label></div>
 <label for="musicFile">अपना Music (वैकल्पिक MP3/WAV)</label><input id="musicFile" type="file" accept="audio/*"><p class="hint">यह Upload केवल तब जरूरी है जब आप अपना गाना लगाना चाहते हैं। Auto Music के लिए कोई File चुनने की जरूरत नहीं—ऊपर “वीडियो में मुफ्त Auto Music जोड़ें” टिक रहने दें।</p>
-<div class="music-card voice-info"><b>🎙️ Scene-wise Emotional AI Narration</b><p>हर Scene में भाव और Male/Female voice चुनें। फिर किसी Hindi TTS सेवा से बनी MP3/WAV उसी Scene में अपलोड करें। V7 उस आवाज़ को वीडियो में शामिल करेगा और बोलते समय Background Music अपने-आप धीमा करेगा।</p><p><strong>ईमानदार जानकारी:</strong> GitHub Pages अकेले AI आवाज़ generate नहीं कर सकता। इस V7 build में सुरक्षित, मुफ्त AI voice-generation API जुड़ी नहीं है; इसलिए AI voice audio आपको TTS से बनाकर अपलोड करनी होगी। Browser Speech Preview केवल सुनने के लिए है, export में शामिल नहीं होता।</p></div>
-<button id="speakPreview" class="secondary">🔊 चुने हुए Scene का Hindi Speech Preview</button>
-<p class="hint">Scene कार्ड में Emotion, Voice और Narration MP3/WAV upload के विकल्प मिलेंगे। बिना narration audio वाले Scene में केवल background music रहेगा।</p></section>
+<div class="music-card voice-info"><b>🎙️ Automatic Hindi AI Narration</b><p>एक बटन दबाएँ। Studio हर Scene की Script को मुफ्त TTS सेवा से Hindi MP3 में बदलेगा। Voice कहानी के भाव के अनुसार Auto चुनी जाएगी; चाहें तो Scene में Male/Female बदल सकते हैं।</p><p><strong>Free limit:</strong> बिना अकाउंट लगभग 5,000 अक्षर प्रतिदिन प्रति IP और प्रति अनुरोध 500 अक्षर। लंबे Scene अपने-आप छोटे हिस्सों में बनेंगे।</p></div>
+<button id="generateNarration" class="primary wide">✨ सभी Scenes की AI Narration बनाएं</button>
+<button id="speakPreview" class="secondary wide">🔊 चुने हुए Scene का Speech Preview</button>
+<p class="hint">AI Narration बनने के बाद वीडियो Export करें। Narration के समय Background Music अपने-आप कम होगा।</p></section>
 <section class="panel"><div class="head"><span>04</span><div><h2>वीडियो Render और Export</h2><p>पहले छोटा Test Render चलाएँ।</p></div></div>
 <div class="settings"><div><label for="resolution">Resolution</label><select id="resolution"><option value="480">480p · तेज़</option><option value="720" selected>720p · बेहतर</option></select></div><div><label for="fps">Frame rate</label><select id="fps"><option value="24">24 FPS</option><option value="30">30 FPS</option></select></div></div>
 <label class="check"><input id="testMode" type="checkbox" checked> Test Mode (हर Scene 5 सेकंड)</label><p id="formatInfo" class="hint"></p>
