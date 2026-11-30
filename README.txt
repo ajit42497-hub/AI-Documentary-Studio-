@@ -1,28 +1,36 @@
-AI DOCUMENTARY STUDIO V5
-========================
+AI DOCUMENTARY STUDIO V5.1
+==========================
 
-UPLOAD
+INSTALL
 1. GitHub repository खोलें.
-2. Root folder में index.html, style.css और app.js को Replace करें.
-3. Commit changes करें और GitHub Pages deploy होने दें.
-4. वेबसाइट खोलकर hard refresh करें.
+2. Root folder में index.html, style.css और app.js को replace करें.
+3. README.txt भी replace कर सकते हैं.
+4. Commit changes करें और GitHub Pages deploy होने दें.
+5. Chrome में वेबसाइट खोलें; जरूरत हो तो hard refresh करें.
 
-V5 FEATURES
-- Script paragraphs/sentences to scenes (fixed newline splitting)
-- Automatic Wikimedia Commons image search per scene
-- Choose from returned image alternatives
-- Manual scene editing, reorder, delete, add
-- Hindi speech preview using device/browser voice
-- Render slideshow with image, text, subtle motion, progress
-- Optional uploaded voiceover and background music
-- 5-second-per-scene test mode, 480p/720p
+V5.1 IMPROVEMENTS
+- Wikimedia Commons image search with editable English keywords.
+- Candidate images are loaded and checked before being offered.
+- Clear error messages for search, image and render failures.
+- Selected images are checked again before rendering.
+- Scene title, narration, keywords and duration can be edited.
+- Add, delete, reorder scenes and choose image alternatives.
+- Hindi browser speech preview.
+- Optional uploaded voiceover and background music.
+- 480p/720p, 24/30 FPS, 5-second-per-scene test render.
+- Render progress and downloadable file size display.
 
-IMPORTANT LIMITATIONS
-- This is NOT a full generative AI video system.
-- No AI research, factual script writing, or cloud Hindi AI voice is included.
-- Browser speech preview is not embedded in the rendered file.
-- Upload an MP3/WAV voiceover if you need narration in the video.
-- Wikimedia Commons image availability and CORS depend on the source.
-- Image license/attribution should be checked before publishing.
-- Long renders may fail or be interrupted on Android phones.
-- GitHub Pages is static hosting; real AI APIs need a secure backend.
+LIMITATIONS
+- This is a browser-based slideshow editor, not generative AI video.
+- It does not perform AI research or automatically write factual scripts.
+- Browser speech preview is not embedded in the exported video.
+- Upload an MP3/WAV voiceover for narration in the exported video.
+- Wikimedia availability and CORS depend on the source and browser.
+- Check image licences and attribution before publishing.
+- Long renders may fail or be interrupted on Android; test short videos first.
+- GitHub Pages is static hosting. Real AI APIs require a secure backend.
+- Never put secret API keys in public JavaScript.
+
+VALIDATION
+This package can be checked for ZIP integrity and JavaScript syntax.
+Actual rendering must still be tested in Android Chrome on the user's device.

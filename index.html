@@ -1,78 +1,29 @@
 <!doctype html>
 <html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#08101f">
-<title>AI Documentary Studio V5</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><title>AI Documentary Studio V5.1</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <div><div class="brand">✦ AI DOCUMENTARY STUDIO</div><div class="sub">V5 • Auto scenes • Auto images • Video editor</div></div>
-  <span class="version">V5</span>
-</header>
+<header class="top"><div class="brand"><span class="mark">▶</span><div><b>AI DOCUMENTARY STUDIO</b><small>V5.1 · Mobile documentary maker</small></div></div><span class="version">V5.1</span></header>
 <main>
-  <section class="hero">
-    <p class="eyebrow">DOCUMENTARY WORKSPACE</p>
-    <h1>अपनी डॉक्यूमेंट्री बनाओ</h1>
-    <p>विषय लिखें, Scenes तैयार करें, तस्वीरें खोजें और वीडियो बनाएं।</p>
-  </section>
-
-  <nav class="tabs">
-    <a href="#project">प्रोजेक्ट</a><a href="#editor">Scenes</a><a href="#audio">आवाज़</a><a href="#render">Render</a>
-  </nav>
-
-  <section class="panel" id="project">
-    <div class="sectionHead"><h2>1. प्रोजेक्ट शुरू करें</h2><span class="tag">START</span></div>
-    <label>डॉक्यूमेंट्री का विषय / नाम</label>
-    <input id="projectTitle" placeholder="जैसे: सिंधु घाटी सभ्यता">
-    <label>स्क्रिप्ट / नैरेशन (हिंदी)</label>
-    <textarea id="script" rows="8" placeholder="अपनी स्क्रिप्ट यहाँ लिखें या पेस्ट करें। हर पैराग्राफ/वाक्य से Scene बनेगा।"></textarea>
-    <div class="actions">
-      <button class="secondary" id="sampleScript">डेमो स्क्रिप्ट भरें</button>
-      <button class="primary" id="makeScenes">स्क्रिप्ट से Scenes बनाएं</button>
-    </div>
-    <div class="notice">ध्यान दें: GitHub Pages पर बिना AI API/backend के किसी विषय पर तथ्य-जाँची हुई पूरी AI स्क्रिप्ट अपने-आप नहीं लिखी जा सकती। यहाँ दी गई स्क्रिप्ट को Scenes में बाँटा जाता है।</div>
-  </section>
-
-  <section class="panel" id="editor">
-    <div class="sectionHead"><h2>2. Scene Editor और तस्वीरें</h2><span class="tag">AUTO / MANUAL</span></div>
-    <div class="mode"><button id="autoMode" class="modeBtn selected">Automatic</button><button id="manualMode" class="modeBtn">Manual</button></div>
-    <div class="actions">
-      <button class="secondary" id="findAll">सभी Scenes की तस्वीरें खोजें</button>
-      <button class="secondary" id="addScene">＋ Scene जोड़ें</button>
-      <button class="ghost" id="resetScenes">Demo Scenes</button>
-    </div>
-    <p id="imageStatus" class="hint">तस्वीरें Wikimedia Commons से खोजी जाएँगी। इंटरनेट कनेक्शन जरूरी है।</p>
-    <div id="sceneList" class="sceneList"></div>
-    <div class="timelineBox"><div class="sectionHead"><b>Timeline</b><span id="totalTime">00:00</span></div><div id="timeline" class="timeline"></div></div>
-  </section>
-
-  <section class="panel" id="audio">
-    <div class="sectionHead"><h2>3. Voiceover और Music</h2><span class="tag">AUDIO</span></div>
-    <label>Voiceover MP3 / WAV (वीडियो में आवाज़ के लिए)</label><input id="voiceFile" type="file" accept="audio/*">
-    <label>Background Music MP3 / WAV (वैकल्पिक)</label><input id="musicFile" type="file" accept="audio/*">
-    <label class="check"><input type="checkbox" id="musicOn" checked> Background Music शामिल करें</label>
-    <button class="secondary" id="speakPreview">हिंदी आवाज़ का Preview सुनें</button>
-    <p class="notice">Preview आपके मोबाइल/ब्राउज़र की उपलब्ध हिंदी आवाज़ सुनाता है; यह आवाज़ वीडियो में रिकॉर्ड नहीं होती। वीडियो में narration जोड़ने के लिए Voiceover फाइल अपलोड करें। इस फ्री V5 में AI Voice API नहीं जुड़ी है।</p>
-  </section>
-
-  <section class="panel" id="render">
-    <div class="sectionHead"><h2>4. वीडियो Render करें</h2><span class="tag green">ON DEVICE</span></div>
-    <div class="grid2">
-      <div><label>Resolution</label><select id="resolution"><option value="1280x720">HD 720p</option><option value="854x480" selected>480p (मोबाइल के लिए)</option></select></div>
-      <div><label>FPS</label><select id="fps"><option>24</option><option>30</option></select></div>
-    </div>
-    <label>Render Mode</label><select id="testMode"><option value="test">टेस्ट: हर Scene 5 सेकंड</option><option value="normal">पूरी अवधि</option></select>
-    <div id="formatInfo" class="notice">ब्राउज़र जाँचा जा रहा है…</div>
-    <button class="primary wide" id="renderBtn">▶ वीडियो बनाएं</button>
-    <div class="progress"><div id="progressBar"></div></div>
-    <p id="status" class="status">पहले टेस्ट Render करें।</p>
-    <a id="downloadLink" class="download hidden">वीडियो डाउनलोड करें</a>
-    <div class="warning"><b>वास्तविक सीमाएँ:</b> यह V5 तस्वीरों, टेक्स्ट और अपलोड किए गए ऑडियो से स्लाइडशो वीडियो बनाता है; AI moving video clips, AI research/script और cloud AI voice नहीं बनाता। MP4/WebM का चुनाव आपके Chrome की क्षमता पर निर्भर है। 20–30 मिनट का Render मोबाइल पर रुक सकता है; पहले 5 सेकंड वाला टेस्ट करें। Wikimedia तस्वीरों के लाइसेंस/क्रेडिट जाँचें।</div>
-  </section>
-  <footer>AI DOCUMENTARY STUDIO V5 • Local browser rendering</footer>
-</main>
-<script src="app.js"></script>
-</body></html>
+<section class="panel"><div class="head"><span>01</span><div><h1>प्रोजेक्ट और स्क्रिप्ट</h1><p>अपनी स्क्रिप्ट डालें या Demo से शुरुआत करें।</p></div></div>
+<label for="projectTitle">वीडियो का नाम</label><input id="projectTitle" value="भारत का प्राचीन इतिहास" maxlength="120">
+<label for="script">डॉक्यूमेंट्री स्क्रिप्ट</label><textarea id="script" rows="7" placeholder="हर पैराग्राफ के बीच खाली लाइन छोड़ें..."></textarea>
+<div class="actions"><button id="sampleScript" class="secondary">Demo Script डालें</button><button id="makeScenes" class="primary">स्क्रिप्ट से Scenes बनाएँ</button></div><p class="hint">हर पैराग्राफ से एक Scene बनेगा।</p></section>
+<section class="panel"><div class="head"><span>02</span><div><h2>Scene Editor</h2><p>तस्वीरें खोजें, चुनें और Scene संपादित करें।</p></div></div>
+<div class="toolbar"><div class="mode"><button id="autoMode" class="active">Automatic</button><button id="manualMode">Manual</button></div><div class="actions compact"><button id="findAll" class="primary">सभी Scenes की तस्वीरें खोजें</button><button id="addScene" class="secondary">+ Scene</button><button id="resetScenes" class="danger">Reset</button></div></div>
+<div id="imageStatus" class="status" role="status">Demo Scenes तैयार हैं।</div><div id="sceneList" class="scene-list"></div>
+<div class="timeline-wrap"><div class="timeline-label"><b>Timeline</b><span id="totalTime">0 Scenes</span></div><div id="timeline" class="timeline"></div></div></section>
+<section class="panel"><div class="head"><span>03</span><div><h2>Voiceover और Music</h2><p>अपनी रिकॉर्ड की हुई आवाज़ और संगीत जोड़ें।</p></div></div>
+<label for="voiceFile">Voiceover (MP3/WAV)</label><input id="voiceFile" type="file" accept="audio/*">
+<label for="musicFile">Background Music (MP3/WAV)</label><input id="musicFile" type="file" accept="audio/*">
+<label class="check"><input id="musicOn" type="checkbox" checked> वीडियो में Background Music शामिल करें</label>
+<button id="speakPreview" class="secondary">चुने हुए Scene का Hindi Speech Preview</button><p class="hint">Speech Preview export वीडियो में रिकॉर्ड नहीं होता। Export में narration के लिए Voiceover फाइल अपलोड करें।</p></section>
+<section class="panel"><div class="head"><span>04</span><div><h2>वीडियो Render और Export</h2><p>पहले छोटा Test Render चलाएँ।</p></div></div>
+<div class="settings"><div><label for="resolution">Resolution</label><select id="resolution"><option value="480">480p · तेज़</option><option value="720" selected>720p · बेहतर</option></select></div><div><label for="fps">Frame rate</label><select id="fps"><option value="24">24 FPS</option><option value="30">30 FPS</option></select></div></div>
+<label class="check"><input id="testMode" type="checkbox" checked> Test Mode (हर Scene 5 सेकंड)</label><p id="formatInfo" class="hint"></p>
+<button id="renderBtn" class="primary wide">वीडियो बनाना शुरू करें</button><div class="progress"><div id="progressBar"></div></div><div id="status" class="status" role="status">तैयार।</div><a id="downloadLink" class="download hidden">वीडियो डाउनलोड करें</a></section>
+<footer>V5.1 · Browser-based editor. आपकी मीडिया फाइलें अपने-आप सर्वर पर अपलोड नहीं होतीं।</footer>
+</main><script src="app.js"></script></body></html>

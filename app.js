@@ -1,101 +1,33 @@
-const $=id=>document.getElementById(id);
-let scenes=[], mode="auto", busy=false;
+(()=>{"use strict";
+const $=id=>document.getElementById(id);let scenes=[],busy=false,chosen=0,lastUrl=null;
 const demo=[
- ["शुरुआत","आज हम इस विषय की कहानी को शुरुआत से समझेंगे।",8,"history documentary opening"],
- ["पृष्ठभूमि","इस घटना को समझने के लिए हमें उस समय की परिस्थितियों को जानना होगा।",8,"historical background archive"],
- ["मुख्य घटनाएँ","अब उन घटनाओं पर नजर डालते हैं जिन्होंने कहानी की दिशा बदल दी।",8,"main historical event documentary"],
- ["प्रभाव","इसका असर लोगों और समाज पर लंबे समय तक पड़ा।",8,"historical impact people society"],
- ["निष्कर्ष","तथ्यों को समझना और अलग-अलग स्रोतों की जाँच करना जरूरी है।",8,"documentary conclusion landscape"]
-];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmt=n=>{n=Math.max(0,Math.round(n));return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")};
-function splitScript(t){
- return t.replace(/\r/g,"").split(/\n\s*\n+|\n+|(?<=[।!?])\s+/u).map(x=>x.trim()).filter(Boolean);
-}
-function render(){
- const list=$("sceneList");list.innerHTML="";
- scenes.forEach((s,i)=>{
-  const d=document.createElement("div");d.className="scene";
-  d.innerHTML=`<div class="sceneTop"><b>${i+1}. ${esc(s.title)}</b><div class="sceneBtns"><button data-up="${i}">↑</button><button data-down="${i}">↓</button><button data-del="${i}">✕</button></div></div>
-  <label>Scene का नाम</label><input data-f="title" data-i="${i}" value="${esc(s.title)}">
-  <label>Narration</label><textarea rows="3" data-f="narration" data-i="${i}">${esc(s.narration)}</textarea>
-  <label>अवधि (सेकंड)</label><input type="number" min="3" max="3600" data-f="duration" data-i="${i}" value="${s.duration}">
-  <label>तस्वीर खोजने के शब्द</label><input data-f="query" data-i="${i}" value="${esc(s.query||s.narration.slice(0,80))}">
-  <div class="imageArea" id="images-${i}">${s.image?`<img src="${s.image}" alt="Scene image">`:'<p class="hint">अभी तस्वीर नहीं चुनी गई।</p>'}</div>
-  <button class="secondary" data-search="${i}">इस Scene की तस्वीर खोजें</button>`;
-  list.appendChild(d);
- });
- $("totalTime").textContent="कुल अवधि: "+fmt(scenes.reduce((a,s)=>a+(+s.duration||0),0));
- $("timeline").innerHTML=scenes.map((s,i)=>`<div class="clip">${i+1}. ${esc(s.title)}<small>${fmt(s.duration)}</small></div>`).join("");
-}
-function reset(){scenes=demo.map((a,i)=>({id:i+1,title:a[0],narration:a[1],duration:a[2],query:a[3],image:""}));render()}
-$("resetScenes").onclick=reset;reset();
-$("sampleScript").onclick=()=>{$("script").value="आज हम सिंधु घाटी सभ्यता की कहानी जानेंगे।\n\nइस सभ्यता का विकास प्राचीन दक्षिण एशिया में हुआ।\n\nहड़प्पा और मोहनजोदड़ो जैसे नगर इसकी पहचान बने।\n\nयहाँ की नगर योजना, जल निकासी और व्यापार व्यवस्था उल्लेखनीय थी।\n\nआज भी पुरातात्विक खोजें हमें इस सभ्यता के बारे में नई जानकारी देती हैं।"};
-$("makeScenes").onclick=()=>{
- const t=$("script").value.trim();if(!t)return alert("पहले स्क्रिप्ट लिखें या Demo स्क्रिप्ट भरें।");
- const parts=splitScript(t);scenes=parts.map((x,i)=>({id:Date.now()+i,title:"Scene "+(i+1),narration:x,duration:Math.max(6,Math.min(45,Math.round(x.length/8))),query:x.slice(0,100),image:""}));
- render();$("editor").scrollIntoView({behavior:"smooth"});
-};
-$("autoMode").onclick=()=>{mode="auto";$("autoMode").classList.add("selected");$("manualMode").classList.remove("selected")};
-$("manualMode").onclick=()=>{mode="manual";$("manualMode").classList.add("selected");$("autoMode").classList.remove("selected")};
-$("addScene").onclick=()=>{scenes.push({id:Date.now(),title:"नया Scene",narration:"यहाँ narration लिखें।",duration:10,query:"documentary",image:""});render()};
-$("sceneList").addEventListener("input",e=>{let i=Number(e.target.dataset.i),f=e.target.dataset.f;if(f&&scenes[i]){scenes[i][f]=f==="duration"?Math.max(3,Number(e.target.value)||3):e.target.value;if(f==="title"||f==="duration"){const c=$("timeline").children[i];if(c)c.innerHTML=`${i+1}. ${esc(scenes[i].title)}<small>${fmt(scenes[i].duration)}</small>`;$("totalTime").textContent="कुल अवधि: "+fmt(scenes.reduce((a,s)=>a+(+s.duration||0),0))}}});
-$("sceneList").addEventListener("click",e=>{
- const t=e.target;
- if(t.dataset.up!==undefined){let i=+t.dataset.up;if(i>0)[scenes[i-1],scenes[i]]=[scenes[i],scenes[i-1]];render()}
- if(t.dataset.down!==undefined){let i=+t.dataset.down;if(i<scenes.length-1)[scenes[i+1],scenes[i]]=[scenes[i],scenes[i+1]];render()}
- if(t.dataset.del!==undefined){scenes.splice(+t.dataset.del,1);render()}
- if(t.dataset.search!==undefined)searchScene(+t.dataset.search);
-});
-async function searchScene(i){
- const s=scenes[i];if(!s)return;
- $("imageStatus").textContent=`Scene ${i+1} की तस्वीर खोजी जा रही है…`;
- try{
-  const q=(s.query||s.narration).slice(0,100);
-  const url="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(q)+"&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url&iiurlwidth=640&format=json&origin=*";
-  const r=await fetch(url);if(!r.ok)throw new Error("Image search HTTP "+r.status);
-  const data=await r.json();const pages=Object.values(data.query?.pages||{}).filter(p=>p.imageinfo?.[0]?.thumburl||p.imageinfo?.[0]?.url);
-  if(!pages.length)throw new Error("इस शब्द पर तस्वीर नहीं मिली");
-  s.choices=pages.map(p=>p.imageinfo[0].thumburl||p.imageinfo[0].url);s.image=s.choices[0];
-  const area=$("images-"+i);area.innerHTML=`<img src="${s.image}" alt="चुनी गई तस्वीर"><div class="imageChoices">${s.choices.map((u,j)=>`<img src="${u}" data-choice="${j}" class="${j===0?'chosen':''}" alt="विकल्प ${j+1}">`).join("")}</div>`;
-  area.querySelectorAll("[data-choice]").forEach(el=>el.onclick=()=>{s.image=s.choices[+el.dataset.choice];area.querySelector("img").src=s.image;area.querySelectorAll(".imageChoices img").forEach(x=>x.classList.remove("chosen"));el.classList.add("chosen")});
-  $("imageStatus").textContent=`Scene ${i+1}: ${pages.length} तस्वीरें मिलीं।`;
- }catch(err){$("imageStatus").textContent=`Scene ${i+1}: ${err.message}. इंटरनेट/Commons उपलब्धता जाँचें।`}
-}
-$("findAll").onclick=async()=>{if(!scenes.length)return alert("पहले Scenes बनाएं।");$("findAll").disabled=true;for(let i=0;i<scenes.length;i++){await searchScene(i)}$("findAll").disabled=false;$("imageStatus").textContent="तस्वीर खोज पूरी हुई। हर Scene की तस्वीर जाँच लें।"};
-$("speakPreview").onclick=()=>{if(!("speechSynthesis"in window))return alert("इस ब्राउज़र में Text-to-Speech उपलब्ध नहीं है।");const text=scenes.map(s=>s.narration).join(" ");if(!text)return; speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="hi-IN";u.rate=.92;speechSynthesis.speak(u)};
-const mimeList=["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
-const mime=window.MediaRecorder?mimeList.find(x=>MediaRecorder.isTypeSupported(x)):"";
-$("formatInfo").textContent=mime?"आपके ब्राउज़र का आउटपुट: "+mime.split(";")[0]:"इस ब्राउज़र में MediaRecorder नहीं है। Chrome अपडेट करें।";
-function wrap(ctx,txt,max){let lines=[],line="";for(const word of String(txt).split(/\s+/)){const test=line?line+" "+word:word;if(ctx.measureText(test).width>max&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines}
-function draw(ctx,w,h,s,i,progress,total,img,now){
- const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,["#102e4c","#342047","#17414a","#473021"][i%4]);g.addColorStop(1,"#070e1a");ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
- if(img&&img.complete&&img.naturalWidth){const scale=Math.max(w/img.width,h/img.height),iw=img.width*scale,ih=img.height*scale;const zoom=1+Math.min(.06,now*.000015);ctx.save();ctx.globalAlpha=.58;ctx.drawImage(img,(w-iw*zoom)/2,(h-ih*zoom)/2,iw*zoom,ih*zoom);ctx.restore()}
- const shade=ctx.createLinearGradient(0,h*.25,0,h);shade.addColorStop(0,"rgba(0,0,0,.15)");shade.addColorStop(1,"rgba(0,0,0,.85)");ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);
- ctx.fillStyle="#75eee4";ctx.font=`bold ${Math.round(w*.02)}px sans-serif`;ctx.fillText("AI DOCUMENTARY STUDIO",w*.06,h*.11);
- ctx.fillStyle="#fff";ctx.font=`bold ${Math.round(w*.047)}px sans-serif`;wrap(ctx,s.title,w*.86).slice(0,2).forEach((l,j)=>ctx.fillText(l,w*.06,h*.55+j*h*.065));
- ctx.fillStyle="#f0f4fa";ctx.font=`${Math.round(w*.024)}px sans-serif`;wrap(ctx,s.narration,w*.86).slice(0,4).forEach((l,j)=>ctx.fillText(l,w*.06,h*.72+j*h*.04));
- ctx.fillStyle="rgba(255,255,255,.3)";ctx.fillRect(w*.06,h*.92,w*.88,5);ctx.fillStyle="#4ce0d2";ctx.fillRect(w*.06,h*.92,w*.88*Math.min(1,progress/total),5);
-}
-function loadImage(url){return new Promise(resolve=>{if(!url)return resolve(null);const im=new Image();im.crossOrigin="anonymous";im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src=url})}
-$("renderBtn").onclick=async()=>{
- if(busy)return;if(!scenes.length)return alert("पहले Scenes बनाएं।");if(!mime)return alert("Chrome के नए वर्जन में खोलें।");
- if(scenes.some(s=>!s.image)) {if(!confirm("कुछ Scenes में तस्वीर नहीं है। बिना तस्वीर वाले Scene टेक्स्ट बैकग्राउंड के साथ बनेंगे। जारी रखें?"))return}
- let [w,h]=$("resolution").value.split("x").map(Number),fps=+$("fps").value,canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
- const ctx=canvas.getContext("2d"),stream=canvas.captureStream(fps);let ac=null,els=[],urls=[],rec=null,renderStream=stream;
- try{
-  const voice=$("voiceFile").files[0],music=$("musicFile").files[0];
-  if(voice||($("musicOn").checked&&music)){ac=new(window.AudioContext||window.webkitAudioContext)();const dest=ac.createMediaStreamDestination();async function add(file,gainVal){if(!file)return;const u=URL.createObjectURL(file);urls.push(u);const el=new Audio(u);el.loop=!!music&&file===music;const src=ac.createMediaElementSource(el),gain=ac.createGain();gain.gain.value=gainVal;src.connect(gain).connect(dest);els.push(el)}await add(voice,1);if($("musicOn").checked)await add(music,.15);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));await ac.resume()}
-  rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:w===1280?3000000:1500000});const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-  const test=$("testMode").value==="test",durations=scenes.map(s=>test?5:Math.max(3,+s.duration||3)),total=durations.reduce((a,b)=>a+b,0);let done=0;
-  busy=true;$("renderBtn").disabled=true;$("downloadLink").classList.add("hidden");$("progressBar").style.width="0%";$("status").textContent="Render शुरू… पेज खुला रखें।";rec.start(1000);els.forEach(e=>e.play().catch(()=>{}));
-  for(let i=0;i<scenes.length;i++){
-   const s=scenes[i],seconds=durations[i],ms=seconds*1000,start=performance.now(),img=await loadImage(s.image);
-   while(performance.now()-start<ms){const elapsed=(performance.now()-start)/1000;draw(ctx,w,h,s,i,done+elapsed,total,img,elapsed*1000);const pct=Math.min(99,Math.round((done+elapsed)/total*100));$("progressBar").style.width=pct+"%";$("status").textContent=`Render ${pct}% • Scene ${i+1}/${scenes.length}`;await new Promise(r=>setTimeout(r,Math.max(12,1000/fps)))}
-   done+=seconds;
-  }
-  const stopped=new Promise((resolve,reject)=>{rec.addEventListener("stop",resolve,{once:true});rec.addEventListener("error",e=>reject(e.error||new Error("MediaRecorder error")),{once:true})});rec.stop();await stopped;els.forEach(e=>e.pause());renderStream.getTracks().forEach(t=>t.stop());if(ac)await ac.close();urls.forEach(URL.revokeObjectURL);
-  const ext=mime.includes("mp4")?"mp4":"webm",blob=new Blob(chunks,{type:mime.split(";")[0]}),url=URL.createObjectURL(blob);
-  $("downloadLink").href=url;$("downloadLink").download=($("projectTitle").value||"documentary").replace(/[^\w\u0900-\u097F-]+/g,"-")+"."+ext;$("downloadLink").textContent="⬇ वीडियो डाउनलोड करें ("+ext.toUpperCase()+")";$("downloadLink").classList.remove("hidden");$("progressBar").style.width="100%";$("status").textContent="वीडियो तैयार है।";busy=false;$("renderBtn").disabled=false;
- }catch(err){console.error(err);try{if(rec&&rec.state!=="inactive")rec.stop()}catch(_){}els.forEach(e=>{try{e.pause()}catch(_){}});try{renderStream.getTracks().forEach(t=>t.stop())}catch(_){}try{if(ac)await ac.close()}catch(_){}urls.forEach(u=>URL.revokeObjectURL(u));busy=false;$("renderBtn").disabled=false;$("status").textContent="Render में समस्या: "+err.message;alert("Render असफल हुआ। 480p टेस्ट मोड से दोबारा कोशिश करें।")}
-};
+["सिंधु घाटी सभ्यता","हजारों वर्ष पहले, सिंधु नदी के किनारे एक विकसित सभ्यता फली-फूली। हड़प्पा और मोहनजोदड़ो जैसे नगर अपनी योजनाबद्ध सड़कों और जल निकासी के लिए प्रसिद्ध थे।","Indus Valley Civilization Mohenjo-daro ruins"],
+["योजनाबद्ध नगर","इन नगरों में सीधी सड़कें, पक्की ईंटों के मकान और जल निकासी की व्यवस्थित व्यवस्था थी। यह उस समय की उन्नत नगर योजना का प्रमाण है।","Mohenjo-daro street brick houses archaeology"],
+["व्यापार और शिल्प","लोग खेती, मनके बनाने, धातु के काम और दूर-दराज के क्षेत्रों से व्यापार करते थे। मुहरें और बाट उनके व्यापारिक जीवन की झलक दिखाते हैं।","Indus Valley seals beads artifacts"],
+["रहस्यमयी लिपि","इस सभ्यता की मुहरों पर छोटे-छोटे संकेत मिले हैं। विद्वान आज भी इस लिपि को पूरी तरह पढ़ नहीं पाए हैं।","Indus script seals inscription"],
+["सभ्यता की विरासत","समय के साथ बड़े नगरों का पतन हुआ, लेकिन इस सभ्यता की तकनीक, शिल्प और जीवन के प्रमाण इतिहास में आज भी सुरक्षित हैं।","Harappan civilization archaeological artifacts museum"]];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mk=(title,narration,keywords="")=>({title,narration,keywords,image:"",choices:[],state:"none",duration:6});
+function status(t,type=""){ $("imageStatus").textContent=t;$("imageStatus").className="status "+type;}
+function render(){const list=$("sceneList");list.innerHTML="";scenes.forEach((s,i)=>{const card=document.createElement("article");card.className="scene";card.innerHTML=`<div class="scene-top"><b>SCENE ${i+1}</b><div class="scene-actions"><button data-act="up">↑</button><button data-act="down">↓</button><button data-act="search">तस्वीर खोजें</button><button data-act="del" class="danger">हटाएँ</button></div></div><div class="scene-grid"><div class="scene-fields"><label>Scene Title</label><input data-field="title" value="${esc(s.title)}" maxlength="140"><label>Narration / Script</label><textarea data-field="narration">${esc(s.narration)}</textarea><label>Image Search Keywords (English)</label><input data-field="keywords" value="${esc(s.keywords)}" placeholder="ancient India temple"><label>Duration (seconds)</label><input data-field="duration" type="number" min="2" max="120" value="${s.duration}"></div><div class="preview">${s.image?`<img src="${esc(s.image)}" alt="Scene image">`:`<div class="preview-empty">तस्वीर अभी नहीं चुनी गई</div>`}<div class="image-choices">${s.choices.map((u,j)=>`<img src="${esc(u)}" data-choice="${j}" class="${s.image===u?"selected":""}" alt="Image option ${j+1}">`).join("")}</div><div class="scene-note">${s.state==="loaded"?"तस्वीर तैयार है":s.state==="error"?"तस्वीर लोड नहीं हुई":s.state==="searching"?"तस्वीर खोजी जा रही है":"तस्वीर खोजें"}</div></div></div>`;
+card.addEventListener("input",e=>{const f=e.target.dataset.field;if(f){s[f]=f==="duration"?Math.max(2,Math.min(120,+e.target.value||6)):e.target.value;timeline();}});
+card.addEventListener("click",e=>{if(e.target.dataset.choice!==undefined){s.image=s.choices[+e.target.dataset.choice];s.state="loaded";render();return;}const a=e.target.dataset.act;if(!a)return;if(a==="up"&&i){[scenes[i-1],scenes[i]]=[scenes[i],scenes[i-1]];render();}if(a==="down"&&i<scenes.length-1){[scenes[i+1],scenes[i]]=[scenes[i],scenes[i+1]];render();}if(a==="del"){scenes.splice(i,1);render();}if(a==="search")search(i);});list.append(card);});timeline();}
+function timeline(){$("totalTime").textContent=`${scenes.length} Scenes · ${scenes.reduce((a,s)=>a+(+s.duration||6),0)} सेकंड`;$("timeline").innerHTML=scenes.map(()=>"<span></span>").join("");}
+function demoLoad(){$("projectTitle").value="सिंधु घाटी सभ्यता की कहानी";$("script").value=demo.map(x=>x[1]).join("\n\n");scenes=demo.map(x=>mk(...x));render();status("Demo के 5 Scenes तैयार हैं। अब तस्वीरें खोजें।","good");}
+function split(){const raw=$("script").value.trim();if(!raw){status("पहले स्क्रिप्ट लिखें या Demo Script डालें।","error");return;}let chunks=raw.split(/\n\s*\n+/).map(x=>x.trim()).filter(Boolean);if(chunks.length===1)chunks=raw.split(/(?<=[।!?])\s+/).map(x=>x.trim()).filter(Boolean);scenes=chunks.map((p,i)=>mk(`Scene ${i+1}`,p));render();status(`${scenes.length} Scenes बन गए। अब तस्वीरें खोजें।`,"good");}
+function queryFor(s){return (s.keywords||"").trim()||((s.title+" "+s.narration).replace(/[^\p{L}\p{N}\s-]/gu," ").split(/\s+/).filter(x=>x.length>3).slice(0,5).join(" "));}
+function imgLoad(url){return new Promise(resolve=>{const im=new Image();im.crossOrigin="anonymous";im.onload=()=>resolve(im.naturalWidth?im:null);im.onerror=()=>resolve(null);im.src=url;});}
+async function search(i){const s=scenes[i];s.state="searching";render();try{const u="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(queryFor(s))+"&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=800&format=json&origin=*";const r=await fetch(u,{signal:AbortSignal.timeout(18000)});if(!r.ok)throw Error("Commons API HTTP "+r.status);const d=await r.json();const pages=Object.values(d.query?.pages||{});const urls=pages.map(p=>p.imageinfo?.[0]?.thumburl||p.imageinfo?.[0]?.url).filter(Boolean).slice(0,6);const loaded=await Promise.all(urls.map(imgLoad));s.choices=urls.filter((x,j)=>loaded[j]);if(!s.choices.length)throw Error(urls.length?"तस्वीरें मिलीं लेकिन लोड नहीं हुईं (source/CORS समस्या)।":"इस Keyword पर तस्वीर नहीं मिली। English keywords बदलें।");s.image=s.choices[0];s.state="loaded";render();status(`Scene ${i+1}: ${s.choices.length} तस्वीरें लोड हुईं। विकल्प चुन सकते हैं।`,"good");}catch(e){s.state="error";render();status(`Scene ${i+1}: ${e.message}`,"error");}}
+async function findAll(){if(!scenes.length){status("पहले Scenes बनाएँ।","error");return;}const b=$("findAll");b.disabled=true;try{for(let i=0;i<scenes.length;i++){status(`तस्वीर खोज रहे हैं: Scene ${i+1}/${scenes.length}`);await search(i);}}finally{b.disabled=false;}const n=scenes.filter(s=>s.state==="loaded").length;status(`खोज पूरी: ${n}/${scenes.length} Scenes में तस्वीर तैयार है।`,n===scenes.length?"good":"error");}
+function speech(){const s=scenes[chosen]||scenes[0];if(!s)return;if(!("speechSynthesis"in window)){status("इस Browser में Speech Preview उपलब्ध नहीं है।","error");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s.narration);u.lang="hi-IN";u.rate=.92;speechSynthesis.speak(u);}
+function mime(){if(!window.MediaRecorder)return"";return["video/mp4;codecs=h264,aac","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"].find(x=>MediaRecorder.isTypeSupported(x))||"";}
+function wrap(ctx,str,max){let out=[],line="";for(const word of String(str||"").split(/\s+/)){const test=line?line+" "+word:word;if(ctx.measureText(test).width>max&&line){out.push(line);line=word;}else line=test;}if(line)out.push(line);return out;}
+function draw(ctx,w,h,s,img,p,t){const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#101c31");g.addColorStop(1,"#293b55");ctx.fillStyle=g;ctx.fillRect(0,0,w,h);if(img){const sc=Math.max(w/img.width,h/img.height)*(1+.035*Math.sin(t/800)),iw=img.width*sc,ih=img.height*sc;ctx.globalAlpha=.64;ctx.drawImage(img,(w-iw)/2,(h-ih)/2,iw,ih);ctx.globalAlpha=1;ctx.fillStyle="#040a146b";ctx.fillRect(0,0,w,h);}ctx.fillStyle="#69a8ff";ctx.fillRect(w*.07,h*.70,w*.12,Math.max(4,h*.008));ctx.fillStyle="#fff";ctx.font=`bold ${Math.round(h*.055)}px sans-serif`;wrap(ctx,s.title,w*.84).slice(0,2).forEach((x,i)=>ctx.fillText(x,w*.07,h*.79+i*h*.065));ctx.font=`${Math.round(h*.026)}px sans-serif`;ctx.fillStyle="#e4ebf5";wrap(ctx,s.narration,w*.84).slice(0,4).forEach((x,i)=>ctx.fillText(x,w*.07,h*.91+i*h*.037));ctx.fillStyle="#ffffff40";ctx.fillRect(0,h-5,w,5);ctx.fillStyle="#4aa5ff";ctx.fillRect(0,h-5,w*p,5);}
+async function renderVideo(){if(busy)return;if(!scenes.length){$("status").textContent="पहले Scene बनाएँ।";return;}if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){$("status").textContent="यह Browser वीडियो रिकॉर्डिंग सपोर्ट नहीं करता। Chrome अपडेट करें।";return;}const missing=scenes.filter(s=>!s.image);if(missing.length&&!confirm(`${missing.length} Scenes में तस्वीर नहीं है। क्या बिना तस्वीर के वीडियो बनाना चाहते हैं?`))return;const mt=mime();if(!mt){$("status").textContent="इस Browser में समर्थित MP4/WebM Recorder नहीं मिला।";return;}busy=true;$("renderBtn").disabled=true;$("downloadLink").classList.add("hidden");$("progressBar").style.width="0%";let ctxAudio=null,stream=null,rec=null,raf=0;const audio=[];try{const h=+$("resolution").value,w=Math.round(h*16/9),fps=+$("fps").value;const c=document.createElement("canvas");c.width=w;c.height=h;const cx=c.getContext("2d");stream=c.captureStream(fps);const files=[];if($("voiceFile").files[0])files.push({file:$("voiceFile").files[0],gain:1});if($("musicOn").checked&&$("musicFile").files[0])files.push({file:$("musicFile").files[0],gain:.18});if(files.length){const AC=window.AudioContext||window.webkitAudioContext;if(AC){ctxAudio=new AC();await ctxAudio.resume();const dest=ctxAudio.createMediaStreamDestination();for(const f of files){const el=new Audio();const obj=URL.createObjectURL(f.file);el.src=obj;el.loop=f.gain<.5;const src=ctxAudio.createMediaElementSource(el),gain=ctxAudio.createGain();gain.gain.value=f.gain;src.connect(gain).connect(dest);audio.push({el,obj});}dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));for(const a of audio){try{await a.el.play();}catch(e){throw Error("Audio playback शुरू नहीं हुआ। Browser में audio अनुमति दें या audio file हटाकर test करें।");}}}}
+const chunks=[];rec=new MediaRecorder(stream,{mimeType:mt,videoBitsPerSecond:h>=720?4500000:1800000});rec.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data);};const stopped=new Promise((resolve,reject)=>{rec.onstop=resolve;rec.onerror=e=>reject(e.error||Error("Recorder error"));});rec.start(1000);const durations=scenes.map(s=>$("testMode").checked?5:Math.max(2,+s.duration||6)),total=durations.reduce((a,b)=>a+b,0);let passed=0;
+for(let i=0;i<scenes.length;i++){const s=scenes[i],img=s.image?await imgLoad(s.image):null;if(s.image&&!img)throw Error(`Scene ${i+1} की तस्वीर Render के समय लोड नहीं हुई। दूसरी तस्वीर चुनें।`);const start=performance.now(),d=durations[i];await new Promise(resolve=>{const tick=now=>{const elapsed=now-start,p=Math.min(1,elapsed/(d*1000));draw(cx,w,h,s,img,(passed+elapsed/1000)/total,elapsed);$("progressBar").style.width=Math.min(99,(passed+elapsed/1000)/total*100)+"%";$("status").textContent=`Render: Scene ${i+1}/${scenes.length} · ${Math.round(p*100)}%`;if(p<1)raf=requestAnimationFrame(tick);else resolve();};raf=requestAnimationFrame(tick);});passed+=d;}
+rec.stop();await stopped;audio.forEach(a=>{a.el.pause();URL.revokeObjectURL(a.obj);});const blob=new Blob(chunks,{type:mt});if(!blob.size)throw Error("वीडियो फाइल खाली बनी।");if(lastUrl)URL.revokeObjectURL(lastUrl);lastUrl=URL.createObjectURL(blob);const ext=mt.includes("mp4")?"mp4":"webm",a=$("downloadLink");a.href=lastUrl;a.download=(($("projectTitle").value||"documentary").replace(/[^\p{L}\p{N}-]+/gu,"-").slice(0,45)||"documentary")+"."+ext;a.textContent=`वीडियो डाउनलोड करें (${(blob.size/1048576).toFixed(2)} MB · ${ext.toUpperCase()})`;a.classList.remove("hidden");$("progressBar").style.width="100%";$("status").textContent="Render पूरा हुआ। डाउनलोड बटन दबाएँ।";$("status").className="status good";
+}catch(e){$("status").textContent="Render रुक गया: "+e.message;$("status").className="status error";if(rec&&rec.state!=="inactive")try{rec.stop();}catch{}}
+finally{cancelAnimationFrame(raf);audio.forEach(a=>{try{a.el.pause();URL.revokeObjectURL(a.obj);}catch{}});if(ctxAudio)try{await ctxAudio.close();}catch{}if(stream)stream.getTracks().forEach(t=>t.stop());busy=false;$("renderBtn").disabled=false;}}
+$("sampleScript").onclick=demoLoad;$("makeScenes").onclick=split;$("findAll").onclick=findAll;$("addScene").onclick=()=>{scenes.push(mk("नया Scene","",""));render();};$("resetScenes").onclick=()=>{if(confirm("सभी Scenes हटाएँ?")){scenes=[];render();status("Scenes हटा दिए गए।");}};$("autoMode").onclick=()=>{$("autoMode").classList.add("active");$("manualMode").classList.remove("active");status("Automatic mode चुना गया।");};$("manualMode").onclick=()=>{$("manualMode").classList.add("active");$("autoMode").classList.remove("active");status("Manual mode चुना गया। Scenes स्वयं संपादित करें।");};$("speakPreview").onclick=speech;$("renderBtn").onclick=renderVideo;$("formatInfo").textContent="Browser format: "+(mime()||"MediaRecorder उपलब्ध नहीं");demoLoad();
+})();
