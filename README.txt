@@ -10,7 +10,7 @@ INSTALL
 AUTOMATIC NARRATION
 - Create Scenes from the script.
 - Press “सभी Scenes की AI Narration बनाएं”.
-- The app requests Hindi voices from TTS.ai and generates MP3 audio for each scene.
+- The app requests Hindi Kokoro voices from TTS.ai and generates MP3 audio for each scene. The previous build incorrectly forced the Piper model for Hindi; this build matches the Hindi voice model returned by the voice catalogue.
 - Voice gender defaults to Auto: sad/inspiring scenes choose female; other moods choose male. You can override per scene.
 - Emotion cues are sent with each request; actual expressiveness depends on the selected free model.
 - No audio file upload is required for generated narration. The per-scene audio upload remains optional as a manual override.
@@ -23,8 +23,8 @@ FREE SERVICE LIMITS
 - Availability, Hindi voice list, browser CORS behavior, and free quota are controlled by the external provider and may change. No API key is embedded in the public GitHub repository.
 
 TESTING
-- JavaScript syntax and HTML element IDs were statically checked.
-- This environment could not reach the TTS provider or run Android Chrome, so live TTS generation and Android export are NOT yet verified. First test with one short scene, then two scenes.
+- JavaScript syntax was checked. The TTS integration was corrected to use a Hindi-compatible voice/model pairing and a fallback voice lookup.
+- This environment could not reach the TTS provider or run Android Chrome, so live TTS generation and Android export are NOT yet verified. If the provider has no Hindi voices, blocks browser-origin requests, or reaches its anonymous quota, the app will show an explicit error rather than silently claiming success. First test with one short scene, then two scenes.
 - Confirm generated narration can be heard in preview/export before making a long documentary.
 
 OTHER LIMITATIONS
